@@ -191,7 +191,7 @@ ul{list-style:none;margin:12px auto 0;padding:0 14px;max-width:720px}
 
 <script>
 (function(){
-var VER="4.1 · 13/12/2026",KEY="gest:v3",OLDKEY="matcond:v2",S,MI={},MSG="",cur=null,inCat=false,filter="",onlySel=false,A=null,delArm=false,del2Arm=false,rstArm=false,tT,IM=null,PK={};
+var VER="4.2 · 13/12/2026",KEY="gest:v3",OLDKEY="matcond:v2",S,MI={},MSG="",cur=null,inCat=false,filter="",onlySel=false,A=null,delArm=false,del2Arm=false,rstArm=false,tT,IM=null,PK={};
 var $=function(id){return document.getElementById(id)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -209,7 +209,7 @@ function p2(n){return String(n).padStart(2,"0")}
 function ymd(){var d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
 function pencil(){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'}
 
-var SEED=[["11295","Cassetta pred. Cdz"],["SCD500385","Staffa a parete kg 100"],["12311","Canalina sonia 65 x 50"],["12771","Giunto coperchio 65 x 50"],["0500959","Tubo rame 1/4"],["0500960","Tubo rame 3/8"],["12796","Curva piana 65 x 50"],["055104","Tubo rame 1/2"],["0500962","Tubo rame 5/8"],["11841","Racc. adatt- 16 giallo"],["11844","Racc. adatt- 25 verde"],["12313","Canalina sonia 90 x 65"],["12766","Supporto blocc. Canalina 65 x 50"],["12767","Supporto blocc. Canalina 90 x 65"],["12772","Giunto coperchio 90 x 65"],["12773","Giunto coperchio 125 x 75"],["12777","Passaggio a muro 90 x65"],["12787","Curva esterna 90 x 65"],["12797","Curva piana 90 x 65"],["12801","Curva a muro con bordo 65 x 50"],["12802","Curva a muro con bordo 90 x 65"],["12805","Tee 90 x 65"],["4874012 / SCD500376","Staffa a parete kg 160"],["62003","Tubo scarico condensa dm 20 rigido"],["62006","Manicotto scarico condensa dm 20"],["62009","Curva 90° scarico condensa dm 20"],["62015","Tee scarico condensa dm 20"],["62018","Collare di fissaggio dm 20"],["8430405 / TCS11105361N","Piedino regolabile per U.E."],["BNNMPA500200200","Curva 90° FF 1/4 a pressare"],["BNNMPA500200300","Curva 90° FF 3/8 a pressare"],["BNNMPA500200500","Curva 90° FF 5/8 a pressare"],["BNNMPA524000403","Manicotto ridotto FF 1/2 x 3/8 a pressare"],["BNNMPA5240L0030","Manicotto ridotto FF 3/8 x 1/4 a pressare"],["BNNMPA527000200","Manicotto 1/4 a pressare"],["BNNMPA527000300","Manicotto 3/8 a pressare"],["TCS11126316","Tubo scarico condensa dm 16-18 flessibile"]];
+var SEED=[];
 
 /* Dati: materiali condivisi (S.mats) e, per ogni elenco, le righe {m: id materiale, q: quantità} */
 function migrate(old){
@@ -253,7 +253,7 @@ if(!S){
 }
 if(!S){
   var ms=SEED.map(function(s){return {id:uid(),c:s[0],d:s[1]}});
-  S={mats:ms,lists:[{id:uid(),name:"Condizionamento",rows:ms.map(function(m){return {m:m.id,q:0}})},{id:uid(),name:"Caldaia",rows:[]},{id:uid(),name:"Bagni",rows:[]},{id:uid(),name:"Ristrutturazioni",rows:[]}]};
+  S=!SEED.length?{mats:[],lists:[]}:{mats:ms,lists:[{id:uid(),name:"Condizionamento",rows:ms.map(function(m){return {m:m.id,q:0}})},{id:uid(),name:"Caldaia",rows:[]},{id:uid(),name:"Bagni",rows:[]},{id:uid(),name:"Ristrutturazioni",rows:[]}]};
 }
 save();
 
@@ -309,6 +309,7 @@ function renderHome(){
   var t0=el("div","txt");t0.appendChild(el("div","desc","Tutti i materiali"));
   t0.appendChild(el("div","code",S.mats.length+(S.mats.length===1?" materiale":" materiali")));
   c.appendChild(t0);c.onclick=showCat;c.onkeydown=function(e){if(e.key==="Enter")showCat()};ul.appendChild(c);
+  if(!S.lists.length)ul.appendChild(el("li","empty","Non hai ancora nessun elenco. Creane uno con “+ Nuovo elenco”."));
   S.lists.forEach(function(l){
     var li=el("li","card");li.tabIndex=0;li.setAttribute("role","button");
     var t=el("div","txt");t.appendChild(el("div","desc",l.name));
@@ -643,10 +644,11 @@ async function doExport(filename){
 
 /* Sincronizzazione con il foglio Google (servizio Apps Script) */
 var SYNC_URL="https://script.google.com/macros/s/AKfycbx0je9UmexAL9L8Sr_49RChWwCNXfA1vAtqn6zWWDD1o6kgQlbnHtRblwPHRhAEkq-2cQ/exec";   /* <-- Incolla qui l'indirizzo del servizio (termina con /exec), tra le virgolette */
-var POLL=window.GEST_POLL||20000,CFGKEY="gest:cfg",QKEY="gest:q",cfg={url:"",pw:""},Q=[],inflight=0,busy=false,rev="",serverInit=null,lastErr="",curView="home",kt,pollT;
+var POLL=window.GEST_POLL||20000,CFGKEY="gest:cfg",QKEY="gest:q",cfg={url:"",pw:""},Q=[],inflight=0,busy=false,rev="",serverInit=null,lastErr="",curView="home",hold=false,uploading=false,kt,pollT;
 try{var c0=JSON.parse(localStorage.getItem(CFGKEY)||"{}");cfg.url=str(c0.url);cfg.pw=str(c0.pw)}catch(e){}
 if(SYNC_URL)cfg.url=SYNC_URL;
 try{var q0=JSON.parse(localStorage.getItem(QKEY)||"[]");if(Array.isArray(q0))Q=q0}catch(e){}
+function localEmpty(){return !S.mats.length&&!S.lists.length}
 function syncOn(){return !!(cfg.url&&cfg.pw)}
 function saveCfg(){try{localStorage.setItem(CFGKEY,JSON.stringify({url:SYNC_URL?"":cfg.url,pw:cfg.pw}))}catch(e){}}
 function saveQ(){try{localStorage.setItem(QKEY,JSON.stringify(Q))}catch(e){}}
@@ -662,10 +664,10 @@ function setStatus(){
   else if(busy||Q.length)t="Sincronizzazione in corso…";
   else t="● Sincronizzato";
   $("st").textContent=t;
-  $("upl").hidden=!(curView==="home"&&syncOn()&&serverInit===false&&!lastErr);
+  $("upl").hidden=!(curView==="home"&&syncOn()&&hold&&!lastErr);
 }
 function op(o){
-  if(!syncOn())return;
+  if(!syncOn()||(hold&&!uploading))return;
   if(o.t==="replace"){replaceOps(o.data).forEach(function(x){Q.push(x)});saveQ();kick();return}
   if(o.t==="row.q"||o.t==="row.order"){
     for(var i=Q.length-1;i>=inflight;i--){var p=Q[i];
@@ -723,28 +725,29 @@ function applySnap(data){
 }
 function rr(){var a=document.activeElement;if(a&&a.tagName==="INPUT"&&$("list").contains(a)){setTimeout(rr,1200);return}render()}
 async function flush(){
-  if(!syncOn()||busy||!Q.length)return;
+  if(!syncOn()||busy||uploading||!Q.length)return;
+  if(hold){Q=[];saveQ();setStatus();return}
   busy=true;inflight=nextChunk(Q).length;setStatus();
   try{
     var r=await call({op:"apply",ops:Q.slice(0,inflight)});
-    if(r&&r.ok){Q.splice(0,inflight);saveQ();rev=r.rev;serverInit=r.init;lastErr="";if(!Q.length)applySnap(r.data)}
+    if(r&&r.ok){Q.splice(0,inflight);saveQ();rev=r.rev;serverInit=r.init;lastErr="";if(!r.init&&!localEmpty())hold=true;else if(!Q.length&&r.init)applySnap(r.data)}
     else failed(r);
   }catch(e){lastErr="offline";clearTimeout(kt);kt=setTimeout(flush,10000)}
   inflight=0;busy=false;setStatus();
   if(Q.length&&!lastErr){clearTimeout(kt);kt=setTimeout(flush,30)}
 }
 async function poll(){
-  if(!syncOn()||busy||Q.length||document.hidden)return;
+  if(!syncOn()||busy||uploading||Q.length||document.hidden)return;
   busy=true;
   try{
     var r=await call({op:"get",since:rev});
-    if(r&&r.ok){lastErr="";serverInit=r.init;if(!r.unchanged){rev=r.rev;if(r.init)applySnap(r.data)}}
+    if(r&&r.ok){lastErr="";serverInit=r.init;hold=(r.init===false&&!localEmpty());if(!r.unchanged){rev=r.rev;if(r.init)applySnap(r.data)}}
     else failed(r);
   }catch(e){lastErr="offline"}
   busy=false;setStatus();
 }
 async function startSync(){
-  lastErr="";serverInit=null;rev="";setStatus();
+  lastErr="";serverInit=null;hold=false;rev="";setStatus();
   if(!syncOn())return;
   if(Q.length)await flush();
   await poll();
@@ -765,14 +768,16 @@ function askSync(msg){
 }
 $("sy").onclick=function(){askSync()};
 $("ubtn").onclick=async function(){
-  if(!syncOn()||busy)return;var b=this;b.disabled=true;busy=true;
+  if(!syncOn()||uploading)return;var b=this;b.disabled=true;
+  for(var n=0;busy&&n<100;n++)await new Promise(function(r){setTimeout(r,100)});
+  uploading=true;
   try{
     var r=await sendAll(replaceOps(exportData()),true);
-    if(r&&r.ok){rev=r.rev;serverInit=true;lastErr="";toast("Dati caricati: ora sono condivisi con tutti i dispositivi")}
-    else if(r&&r.err==="notempty"){toast("Il foglio contiene già dei dati: li carico su questo dispositivo.");rev="";serverInit=true;poll()}
+    if(r&&r.ok){rev=r.rev;serverInit=true;hold=false;lastErr="";toast("Dati caricati: ora sono condivisi con tutti i dispositivi")}
+    else if(r&&r.err==="notempty"){toast("Il foglio contiene già dei dati: li carico su questo dispositivo.");rev="";serverInit=true;hold=false;uploading=false;poll()}
     else failed(r);
   }catch(e){lastErr="offline";toast("Nessuna connessione: riprova.")}
-  busy=false;b.disabled=false;setStatus();
+  uploading=false;b.disabled=false;setStatus();
 };
 document.addEventListener("visibilitychange",function(){if(!document.hidden){flush();poll()}});
 window.addEventListener("online",function(){lastErr="";flush();poll()});
