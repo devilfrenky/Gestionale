@@ -131,7 +131,7 @@ ul{list-style:none;margin:12px auto 0;padding:0 14px;max-width:720px}
 <header id="hCat" hidden><div class="wrap">
   <div class="top"><button id="cback" class="chip">‹ Elenchi</button><h1>Tutti i materiali</h1></div>
   <input id="cq" class="search" type="search" placeholder="Cerca per codice o descrizione" aria-label="Cerca tra tutti i materiali">
-  <div class="tools"><button id="cadd" class="chip">+ Nuovo materiale</button></div>
+  <div class="tools"><button id="cadd" class="chip">+ Nuovo materiale</button><button id="cimp" class="chip">Importa Excel</button></div>
 </div></header>
 <ul id="catlist" hidden></ul>
 <ul id="list" hidden></ul>
@@ -191,13 +191,15 @@ ul{list-style:none;margin:12px auto 0;padding:0 14px;max-width:720px}
 
 <script>
 (function(){
-var VER="4.2 · 13/12/2026",KEY="gest:v3",OLDKEY="matcond:v2",S,MI={},MSG="",cur=null,inCat=false,filter="",onlySel=false,A=null,delArm=false,del2Arm=false,rstArm=false,tT,IM=null,PK={};
+var VER="4.3 · 13/12/2026",KEY="gest:v3",OLDKEY="matcond:v2",S,MI={},MSG="",cur=null,inCat=false,filter="",onlySel=false,A=null,delArm=false,del2Arm=false,rstArm=false,tT,IM=null,PK={};
 var $=function(id){return document.getElementById(id)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function fmt(n){return String(n).replace(".",",")}
 function parseQ(s){var n=parseFloat(String(s).replace(",","."));return isFinite(n)&&n>0?Math.round(n*100)/100:0}
 function str(v){return v==null?"":String(v).trim()}
+function nz(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function hit(m,f){if(!f)return true;var h=nz(m.d+" "+m.c);return nz(f).split(/\s+/).every(function(w){return !w||h.indexOf(w)>-1})}
 function key(m){return m.c?"c:"+m.c.toLowerCase():"d:"+m.d.toLowerCase()}
 function byDesc(a,b){return a.d.localeCompare(b.d,"it",{sensitivity:"base"})}
 function reindex(){MI={};S.mats.forEach(function(m){MI[m.id]=m})}
@@ -209,7 +211,7 @@ function p2(n){return String(n).padStart(2,"0")}
 function ymd(){var d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
 function pencil(){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'}
 
-var SEED=[];
+var SEED=[["11295","Cassetta pred. Cdz"],["SCD500385","Staffa a parete kg 100"],["12311","Canalina sonia 65 x 50"],["12771","Giunto coperchio 65 x 50"],["0500959","Tubo rame 1/4"],["0500960","Tubo rame 3/8"],["12796","Curva piana 65 x 50"],["055104","Tubo rame 1/2"],["0500962","Tubo rame 5/8"],["11841","Racc. adatt- 16 giallo"],["11844","Racc. adatt- 25 verde"],["12313","Canalina sonia 90 x 65"],["12766","Supporto blocc. Canalina 65 x 50"],["12767","Supporto blocc. Canalina 90 x 65"],["12772","Giunto coperchio 90 x 65"],["12773","Giunto coperchio 125 x 75"],["12777","Passaggio a muro 90 x65"],["12787","Curva esterna 90 x 65"],["12797","Curva piana 90 x 65"],["12801","Curva a muro con bordo 65 x 50"],["12802","Curva a muro con bordo 90 x 65"],["12805","Tee 90 x 65"],["4874012 / SCD500376","Staffa a parete kg 160"],["62003","Tubo scarico condensa dm 20 rigido"],["62006","Manicotto scarico condensa dm 20"],["62009","Curva 90° scarico condensa dm 20"],["62015","Tee scarico condensa dm 20"],["62018","Collare di fissaggio dm 20"],["8430405 / TCS11105361N","Piedino regolabile per U.E."],["BNNMPA500200200","Curva 90° FF 1/4 a pressare"],["BNNMPA500200300","Curva 90° FF 3/8 a pressare"],["BNNMPA500200500","Curva 90° FF 5/8 a pressare"],["BNNMPA524000403","Manicotto ridotto FF 1/2 x 3/8 a pressare"],["BNNMPA5240L0030","Manicotto ridotto FF 3/8 x 1/4 a pressare"],["BNNMPA527000200","Manicotto 1/4 a pressare"],["BNNMPA527000300","Manicotto 3/8 a pressare"],["TCS11126316","Tubo scarico condensa dm 16-18 flessibile"]];
 
 /* Dati: materiali condivisi (S.mats) e, per ogni elenco, le righe {m: id materiale, q: quantità} */
 function migrate(old){
@@ -396,7 +398,7 @@ $("add").onclick=newItem;$("cadd").onclick=newMat;
 /* Catalogo: tutti i materiali */
 function renderCat(){
   var ul=$("catlist");ul.textContent="";var f=$("cq").value.trim().toLowerCase();
-  var list=S.mats.slice().sort(byDesc).filter(function(m){return !f||m.d.toLowerCase().indexOf(f)>-1||m.c.toLowerCase().indexOf(f)>-1});
+  var list=S.mats.slice().sort(byDesc).filter(function(m){return hit(m,f)});
   if(!list.length)ul.appendChild(el("li","empty",S.mats.length?"Nessun materiale corrisponde alla ricerca.":"Non ci sono ancora materiali. Aggiungine uno con “+ Nuovo materiale”."));
   list.forEach(function(m){
     var li=el("li","row"),t=el("div","txt"),ls=listsOf(m.id);
@@ -412,7 +414,7 @@ function availMats(){var inL={};cur.rows.forEach(function(r){inL[r.m]=1});return
 function openPick(){PK={sel:{}};$("pq").value="";drawPick();$("pk").classList.add("show");setTimeout(function(){$("pq").focus()},50)}
 function drawPick(){
   var f=$("pq").value.trim().toLowerCase(),box=$("plist");box.textContent="";
-  var all=availMats(),list=all.filter(function(m){return !f||m.d.toLowerCase().indexOf(f)>-1||m.c.toLowerCase().indexOf(f)>-1});
+  var all=availMats(),list=all.filter(function(m){return hit(m,f)});
   if(!list.length)box.appendChild(el("p","msg",all.length?"Nessun materiale corrisponde alla ricerca.":"Non ci sono altri materiali da aggiungere a questo elenco."));
   list.slice(0,300).forEach(function(m){
     var lb=el("label","prow"),cb=el("input");cb.type="checkbox";cb.checked=!!PK.sel[m.id];
@@ -448,7 +450,7 @@ function updateCount(){
 }
 function render(){
   var ul=$("list");ul.textContent="";var f=filter.trim().toLowerCase();
-  var shown=cur.rows.filter(function(r){var m=MI[r.m];return(!onlySel||r.q>=1)&&(!f||m.d.toLowerCase().indexOf(f)>-1||m.c.toLowerCase().indexOf(f)>-1)});
+  var shown=cur.rows.filter(function(r){var m=MI[r.m];return(!onlySel||r.q>=1)&&(hit(m,f))});
   if(!shown.length)ul.appendChild(el("li","empty",cur.rows.length?"Nessuna voce corrisponde ai filtri.":"Questo elenco è vuoto. Aggiungi voci con “+ Nuova voce”, “+ Da esistenti” oppure “Importa Excel”."));
   shown.forEach(function(r){
     var m=MI[r.m],li=el("li","row"+(r.q>=1?" on":""));
@@ -521,6 +523,7 @@ function cellTxt(v){
   return String(v).trim();
 }
 $("imp").onclick=function(){$("fx").click()};
+$("cimp").onclick=function(){$("fx").click()};
 $("fx").onchange=async function(){
   var f=this.files[0];this.value="";if(!f)return;
   if(typeof ExcelJS==="undefined"){toast("Libreria Excel non caricata. Riapri la pagina.");return}
@@ -553,7 +556,7 @@ function guess(s){
 function openImport(){
   var s=$("isheet");s.textContent="";
   IM.sh.forEach(function(x,i){var o=el("option","",x.name);o.value=i;s.appendChild(o)});
-  $("ioFile").textContent=IM.file;$("lsheet").hidden=s.hidden=IM.sh.length<2;
+  $("ioFile").textContent=IM.file+(inCat?" · in «Tutti i materiali» (solo codice e descrizione)":"");$("iqty").parentNode.hidden=inCat;$("lsheet").hidden=s.hidden=IM.sh.length<2;
   setSheet();$("io").classList.add("show");
 }
 function setSheet(){
@@ -567,15 +570,15 @@ function setSheet(){
 }
 function plan(){
   var s=IM.sh[+$("isheet").value],c=+$("icode").value,d=+$("idesc").value,q=+$("iqty").value,st=Math.max(1,parseInt($("istart").value,10)||1);
-  var inList={},byK={},seen={};cur.rows.forEach(function(r){inList[r.m]=1});S.mats.forEach(function(m){byK[key(m)]=m});
+  var cat=inCat,inList={},byK={},seen={};if(!cat)cur.rows.forEach(function(r){inList[r.m]=1});S.mats.forEach(function(m){byK[key(m)]=m});
   var add=[],news=0,link=0,skip=0;
   for(var r=st-1;r<s.rows.length;r++){
     var row=s.rows[r],code=(c>=0?row[c]:"").toUpperCase(),desc=row[d]||code;
     if(!desc)continue;
     var x={c:code,d:desc},k=key(x);
     if(seen[k]){skip++;continue}seen[k]=1;
-    var qty=q>=0?parseQ(row[q]):0,ex=byK[k];
-    if(ex){if(inList[ex.id]){skip++;continue}add.push({m:ex,q:qty});link++}
+    var qty=(!cat&&q>=0)?parseQ(row[q]):0,ex=byK[k];
+    if(ex){if(cat||inList[ex.id]){skip++;continue}add.push({m:ex,q:qty});link++}
     else{add.push({m:{id:uid(),d:desc,c:code},isNew:1,q:qty});news++}
   }
   return {s:s,add:add,news:news,link:link,skip:skip,st:st};
@@ -602,9 +605,9 @@ $("icancel").onclick=function(){$("io").classList.remove("show")};
 $("io").addEventListener("click",function(e){if(e.target===$("io"))$("io").classList.remove("show")});
 $("iok").onclick=function(){
   var p=plan();if(!p.add.length)return;
-  p.add.forEach(function(x){if(x.isNew){S.mats.push(x.m);op({t:"mat.add",id:x.m.id,c:x.m.c,d:x.m.d})}cur.rows.push({m:x.m.id,q:x.q});op({t:"row.add",l:cur.id,m:x.m.id,q:x.q})});
-  save();resetFilters();$("io").classList.remove("show");render();
-  toast("Aggiunte "+p.add.length+(p.add.length===1?" voce":" voci")+(p.skip?" ("+p.skip+" già presenti, saltate)":""));
+  p.add.forEach(function(x){if(x.isNew){S.mats.push(x.m);op({t:"mat.add",id:x.m.id,c:x.m.c,d:x.m.d})}if(!inCat){cur.rows.push({m:x.m.id,q:x.q});op({t:"row.add",l:cur.id,m:x.m.id,q:x.q})}});
+  save();$("io").classList.remove("show");if(inCat)renderCat();else{resetFilters();render()}
+  toast(inCat?"Aggiunti "+p.add.length+(p.add.length===1?" materiale":" materiali")+(p.skip?" ("+p.skip+" già presenti, saltati)":""):"Aggiunte "+p.add.length+(p.add.length===1?" voce":" voci")+(p.skip?" ("+p.skip+" già presenti, saltate)":""));
 };
 
 /* Esporta Excel: il titolo del foglio è il nome scelto per il file */
