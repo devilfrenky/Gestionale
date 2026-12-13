@@ -9,6 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B2E3C">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
 --bg:#F4F7F9;--surface:#FFFFFF;--ink:#1F2937;--muted:#5B6773;--line:#D1D5DB;--navy:#1B2E3C;--copper:#A9551F;--on-copper:#FFFFFF;--on-navy:#FFFFFF;--tint:#FBEFE6;--danger:#B42318}
@@ -190,7 +191,7 @@ ul{list-style:none;margin:12px auto 0;padding:0 14px;max-width:720px}
 
 <script>
 (function(){
-var VER="4.0 · 11/12/2026",KEY="gest:v3",OLDKEY="matcond:v2",S,MI={},MSG="",cur=null,inCat=false,filter="",onlySel=false,A=null,delArm=false,del2Arm=false,rstArm=false,tT,IM=null,PK={};
+var VER="4.1 · 13/12/2026",KEY="gest:v3",OLDKEY="matcond:v2",S,MI={},MSG="",cur=null,inCat=false,filter="",onlySel=false,A=null,delArm=false,del2Arm=false,rstArm=false,tT,IM=null,PK={};
 var $=function(id){return document.getElementById(id)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -641,7 +642,7 @@ async function doExport(filename){
 }
 
 /* Sincronizzazione con il foglio Google (servizio Apps Script) */
-var SYNC_URL="https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnSFqBPhlmW-cEnF_F6CTrFvLP8rA2iu2EJxH-F0jxSLNiWbkoxo7ukMnZsXUvQFcLJGsV0f-sHh9JJOrumsUhXd6D7gcs8MKSMOavD3gVB59HPsCsEf1xgR4DdaeEUE8Rrd5XaaAC6YYUECafyAWmVJEYiQHJzCnvKhllIUDb4dxuS0JAY9LNfhfNDT-o0JsgR1dFwAjxdx1KeyCsuq2KN1f-FEObIDCCxb-MtRruvlmDYtjwdimDJXa6qoiW3vJ7QLeCorZ9gQjV0tpddiEWuZPgO4xQ&lib=M3slggBKKX6nkZ2c83hbfNBh0ufdZ1Ym5";   /* <-- Incolla qui l'indirizzo del servizio (termina con /exec), tra le virgolette */
+var SYNC_URL="https://script.google.com/macros/s/AKfycbx0je9UmexAL9L8Sr_49RChWwCNXfA1vAtqn6zWWDD1o6kgQlbnHtRblwPHRhAEkq-2cQ/exec";   /* <-- Incolla qui l'indirizzo del servizio (termina con /exec), tra le virgolette */
 var POLL=window.GEST_POLL||20000,CFGKEY="gest:cfg",QKEY="gest:q",cfg={url:"",pw:""},Q=[],inflight=0,busy=false,rev="",serverInit=null,lastErr="",curView="home",kt,pollT;
 try{var c0=JSON.parse(localStorage.getItem(CFGKEY)||"{}");cfg.url=str(c0.url);cfg.pw=str(c0.pw)}catch(e){}
 if(SYNC_URL)cfg.url=SYNC_URL;
@@ -665,6 +666,7 @@ function setStatus(){
 }
 function op(o){
   if(!syncOn())return;
+  if(o.t==="replace"){replaceOps(o.data).forEach(function(x){Q.push(x)});saveQ();kick();return}
   if(o.t==="row.q"||o.t==="row.order"){
     for(var i=Q.length-1;i>=inflight;i--){var p=Q[i];
       if(p.t===o.t&&p.l===o.l&&(o.t==="row.order"||p.m===o.m)){Q[i]=o;saveQ();kick();return}}
@@ -676,11 +678,31 @@ function ordOp(){op({t:"row.order",l:cur.id,ids:cur.rows.map(function(r){return 
 function kick(){clearTimeout(kt);kt=setTimeout(flush,500);setStatus()}
 async function call(body){
   body.pw=cfg.pw;
+  var u=cfg.url+(cfg.url.indexOf("?")>-1?"&":"?")+"_="+Date.now()+"&d="+encodeURIComponent(JSON.stringify(body));
   var ctl=typeof AbortController!=="undefined"?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},30000):0;
   try{
-    var res=await fetch(cfg.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined});
+    var res=await fetch(u,{method:"GET",cache:"no-store",signal:ctl?ctl.signal:undefined});
     return await res.json();
   }finally{clearTimeout(tm)}
+}
+function sz(o){return encodeURIComponent(JSON.stringify(o)).length+10}
+function nextChunk(list){var out=[],len=0;for(var i=0;i<list.length&&out.length<60;i++){var l=sz(list[i]);if(out.length&&len+l>1500)break;out.push(list[i]);len+=l}return out}
+function replaceOps(d){
+  var o=[{t:"clear"}];
+  d.mats.forEach(function(m){o.push({t:"mat.add",id:m.id,c:m.c,d:m.d})});
+  d.lists.forEach(function(l){o.push({t:"list.add",id:l.id,name:l.name})});
+  d.lists.forEach(function(l){l.rows.forEach(function(r){o.push({t:"row.add",l:l.id,m:r.m,q:r.q})})});
+  return o;
+}
+async function sendAll(ops,onlyIfEmpty){
+  var i=0,last=null;
+  while(i<ops.length){
+    var ch=nextChunk(ops.slice(i));
+    last=await call({op:"apply",ops:ch,onlyIfEmpty:!!onlyIfEmpty&&last===null});
+    if(!last||!last.ok)return last;
+    i+=ch.length;
+  }
+  return last;
 }
 function failed(r){
   var e=r&&r.err||"errore";
@@ -702,14 +724,14 @@ function applySnap(data){
 function rr(){var a=document.activeElement;if(a&&a.tagName==="INPUT"&&$("list").contains(a)){setTimeout(rr,1200);return}render()}
 async function flush(){
   if(!syncOn()||busy||!Q.length)return;
-  busy=true;inflight=Math.min(Q.length,200);setStatus();
+  busy=true;inflight=nextChunk(Q).length;setStatus();
   try{
     var r=await call({op:"apply",ops:Q.slice(0,inflight)});
     if(r&&r.ok){Q.splice(0,inflight);saveQ();rev=r.rev;serverInit=r.init;lastErr="";if(!Q.length)applySnap(r.data)}
     else failed(r);
   }catch(e){lastErr="offline";clearTimeout(kt);kt=setTimeout(flush,10000)}
   inflight=0;busy=false;setStatus();
-  if(Q.length&&!lastErr)kick();
+  if(Q.length&&!lastErr){clearTimeout(kt);kt=setTimeout(flush,30)}
 }
 async function poll(){
   if(!syncOn()||busy||Q.length||document.hidden)return;
@@ -743,14 +765,14 @@ function askSync(msg){
 }
 $("sy").onclick=function(){askSync()};
 $("ubtn").onclick=async function(){
-  if(!syncOn())return;var b=this;b.disabled=true;
+  if(!syncOn()||busy)return;var b=this;b.disabled=true;busy=true;
   try{
-    var r=await call({op:"apply",onlyIfEmpty:true,ops:[{t:"replace",data:exportData()}]});
+    var r=await sendAll(replaceOps(exportData()),true);
     if(r&&r.ok){rev=r.rev;serverInit=true;lastErr="";toast("Dati caricati: ora sono condivisi con tutti i dispositivi")}
     else if(r&&r.err==="notempty"){toast("Il foglio contiene già dei dati: li carico su questo dispositivo.");rev="";serverInit=true;poll()}
     else failed(r);
   }catch(e){lastErr="offline";toast("Nessuna connessione: riprova.")}
-  b.disabled=false;setStatus();
+  busy=false;b.disabled=false;setStatus();
 };
 document.addEventListener("visibilitychange",function(){if(!document.hidden){flush();poll()}});
 window.addEventListener("online",function(){lastErr="";flush();poll()});
