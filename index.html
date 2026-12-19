@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1B2E3C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -12,7 +12,7 @@ header{position:sticky;top:0;background:#fff;border-bottom:1px solid #d6dde3;pad
 header b{font-size:13px;color:#5b6b78;font-weight:600}
 .bar{height:6px;background:#e3e8ec;border-radius:3px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:#4a90a4;transition:width .2s}
-main{padding:14px 14px 110px;max-width:640px;margin:0 auto}
+main{padding:14px 14px 140px;max-width:640px;margin:0 auto}
 h1{font-size:21px;margin:6px 0 4px}
 p.s{margin:0 0 14px;color:#5b6b78;font-size:14px}
 .card{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d6dde3;border-radius:12px;padding:13px 14px;margin:0 0 10px;font:inherit;color:inherit}
@@ -25,7 +25,7 @@ p.s{margin:0 0 14px;color:#5b6b78;font-size:14px}
 .qty button{width:42px;height:42px;border-radius:10px;border:1px solid #b8c3cc;background:#fff;font-size:22px}
 .qty input{width:70px;height:42px;text-align:center;font-size:18px;border:1px solid #b8c3cc;border-radius:10px}
 .qty span{color:#5b6b78;font-size:14px}
-footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d6dde3;padding:10px 14px;display:flex;gap:10px;justify-content:center}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d6dde3;padding:10px 14px calc(22px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
 footer button{flex:1;max-width:300px;height:48px;border-radius:12px;font:600 16px Arial;border:1px solid #b8c3cc;background:#fff}
 footer button.p{background:#4a90a4;border-color:#4a90a4;color:#fff}
 footer button:disabled{opacity:.4}
@@ -39,8 +39,8 @@ label{display:block;font-size:13px;color:#5b6b78;margin:12px 0 4px}
 .tot{font-size:18px;font-weight:700;text-align:right;margin:8px 0}
 .gi{color:#2e6b4f;font-weight:600}.neg{color:#b3261e}.okm{background:#dff3e6;border-radius:10px;padding:9px 12px;font-size:14px;margin:0 0 14px}
 #mn{width:40px;height:40px;border-radius:10px;border:1px solid #b8c3cc;background:#fff;font-size:20px}
-#ov{position:fixed;inset:0;background:rgba(20,30,40,.4);z-index:20}#ov[hidden]{display:none}
-#dr{width:78%;max-width:300px;height:100%;background:#fff;padding:14px;box-shadow:2px 0 12px rgba(0,0,0,.2)}
+#ov{position:fixed;inset:0;background:rgba(20,30,40,0);z-index:20;transition:background .25s}#ov.open{background:rgba(20,30,40,.4)}#ov[hidden]{display:none}
+#dr{width:78%;max-width:300px;height:100%;background:#fff;padding:14px;box-shadow:2px 0 12px rgba(0,0,0,.2);transform:translateX(-100%);transition:transform .25s ease}#ov.open #dr{transform:none}
 #dr .dt{font-weight:700;font-size:18px;margin:4px 0 14px}
 #dr button{display:block;width:100%;text-align:left;padding:13px 10px;margin:0 0 6px;border-radius:10px;border:1px solid #d6dde3;background:#fff;font:inherit}
 .row2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row2 button{flex:1;min-width:130px;height:44px;border-radius:10px;border:1px solid #b8c3cc;background:#fff;font:600 14px Arial}
@@ -69,7 +69,7 @@ select.f{appearance:auto}
 <input type="file" id="fi" accept=".xlsx" hidden>
 <script src="exceljs.min.js"></script>
 <script>
-var VERSION="5.0 · 19/12/2026";
+var VERSION="5.1 · 19/12/2026";
 var SYNC_URL="https://script.google.com/macros/s/AKfycbx0je9UmexAL9L8Sr_49RChWwCNXfA1vAtqn6zWWDD1o6kgQlbnHtRblwPHRhAEkq-2cQ/exec";
 var CFGKEY="gest5:cfg",CKEY="gest5:cache";
 var $=function(i){return document.getElementById(i)};
@@ -376,6 +376,9 @@ async function login(){
 }
 
 /* ---------- Finestra di modifica materiale ---------- */
+/* Menu laterale con animazione: "hidden" resta il segnale di chiuso, la classe "open" fa scorrere il pannello. */
+function openMenu(){$("ov").hidden=false;void $("ov").offsetWidth;$("ov").classList.add("open")}
+function closeMenu(){$("ov").classList.remove("open");setTimeout(function(){if(!$("ov").classList.contains("open"))$("ov").hidden=true},250)}
 function dlg(html,ready){$("mb").innerHTML=html;$("md").hidden=false;if(ready)ready()}
 function closeDlg(){$("md").hidden=true;$("mb").innerHTML=""}
 function openEdit(id){
@@ -477,14 +480,14 @@ document.addEventListener("click",function(e){
   if(t.id==="pwgo"){login();return}
   if(t.closest("#dr")){
     var n=t.closest("[data-nav]");
-    if(n){var v=n.dataset.nav;$("ov").hidden=true;
+    if(n){var v=n.dataset.nav;closeMenu();
       if(v==="new"){var dd=st.data;st=fresh();st.data=dd}else{st.view=v;st.hv=null}
       if(v==="wiz"||v==="new")st.view="wiz";
       render();scrollTo(0,0)}
     return;
   }
-  if(t.id==="ov"){$("ov").hidden=true;return}
-  if(t.closest("#mn")){$("ov").hidden=false;return}
+  if(t.id==="ov"){closeMenu();return}
+  if(t.closest("#mn")){openMenu();return}
   if(t.closest("#md")){
     var tg=t.closest("[data-tg]");
     if(tg){var c=curTags(),i=c.indexOf(tg.dataset.tg);if(i>=0)c.splice(i,1);else c.push(tg.dataset.tg);$("e_t").value=c.join("; ");paintChips();return}
@@ -521,7 +524,7 @@ document.addEventListener("click",function(e){
     render();return}
   if(t.closest("input"))return;
   var ab=t.closest("[data-a]");if(ab){st.alt[ab.dataset.a]=1;render();return}
-  var j=t.closest("[data-j]");if(j){if(st.job!==j.dataset.j){var dd2=st.data;st=fresh();st.data=dd2;st.job=j.dataset.j;st.nome=NOMI[st.job]}render();return}
+  var j=t.closest("[data-j]");if(j){if(st.job!==j.dataset.j){var dd2=st.data;st=fresh();st.data=dd2;st.job=j.dataset.j;st.nome=NOMI[st.job]}if(D.mats.length)st.i=1;render();scrollTo(0,0);return}
   var tt=t.closest("[data-t]");if(tt){var v2=+tt.dataset.t;if(st.tipo!==v2){st.tipo=v2;st.pick={}}render();return}
   var pc=t.closest("[data-p]");if(pc){var S2=steps()[st.i];if(!st.pick[S2.k]||st.pick[S2.k].id!==pc.dataset.p)st.pick[S2.k]={id:pc.dataset.p,q:1};render()}
 });
