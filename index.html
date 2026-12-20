@@ -61,7 +61,7 @@ select.f{appearance:auto}
 </style>
 </head><body>
 <header><div><button id="mn" aria-label="Menu">☰</button><b id="hs"></b><span id="sd" class="off"></span></div><div class="bar" id="bw"><i id="hb"></i></div></header>
-<div id="ov" hidden><nav id="dr"><p class="dt">Gestionale</p><button data-nav="wiz">Lavoro in corso</button><button data-nav="new">Nuova pratica</button><button data-nav="hist">Cronologia lavori</button><button data-nav="mat">Tutti i materiali</button><button data-nav="info">Informazioni</button></nav></div>
+<div id="ov" hidden><nav id="dr"><p class="dt">Gestionale</p><button data-nav="new">Home</button><button data-nav="wiz">Lavoro in corso</button><button data-nav="hist">Cronologia lavori</button><button data-nav="mat">Tutti i materiali</button><button data-nav="info">Informazioni</button></nav></div>
 <main id="m"></main>
 <footer id="ft"><button id="bk">Indietro</button><button id="nx" class="p">Avanti</button></footer>
 <div id="md" hidden><div id="mb"></div></div>
@@ -69,7 +69,7 @@ select.f{appearance:auto}
 <input type="file" id="fi" accept=".xlsx" hidden>
 <script src="exceljs.min.js"></script>
 <script>
-var VERSION="5.1 · 19/12/2026";
+var VERSION="5.2 · 20/12/2026";
 var SYNC_URL="https://script.google.com/macros/s/AKfycbx0je9UmexAL9L8Sr_49RChWwCNXfA1vAtqn6zWWDD1o6kgQlbnHtRblwPHRhAEkq-2cQ/exec";
 var CFGKEY="gest5:cfg",CKEY="gest5:cache";
 var $=function(i){return document.getElementById(i)};
@@ -290,6 +290,10 @@ function buildXlsx(L,nome,data){
   var last=L.length+2,tr=ws.addRow(["","","","","Totale",{formula:"SUM(F3:F"+last+")"}]);
   tr.getCell(5).font={name:"Arial",bold:true};tr.getCell(6).font={name:"Arial",bold:true};tr.getCell(6).numFmt='#,##0.00 "€"';
   [16,38,9,7,13,13].forEach(function(w,i){ws.getColumn(i+1).width=w});
+  ws.eachRow(function(r,n){if(n>2)r.getCell(2).alignment={wrapText:true,vertical:"top"}});
+  /* stampa: un solo foglio A4 in verticale, la tabella si riduce da sola se è lunga */
+  ws.pageSetup={paperSize:9,orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:1,horizontalCentered:true,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.3,footer:.3}};
+  ws.printOptions={horizontalCentered:true};
   return wb.xlsx.writeBuffer();
 }
 function fname(nome){return ((nome||"Lavoro").replace(/[^\p{L}\p{N} ._-]/gu,"").trim()||"Lavoro")+".xlsx"}
