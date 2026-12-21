@@ -69,7 +69,7 @@ select.f{appearance:auto}
 <input type="file" id="fi" accept=".xlsx" hidden>
 <script src="exceljs.min.js"></script>
 <script>
-var VERSION="5.3 · 21/12/2026";
+var VERSION="5.4 · 21/12/2026";
 var SYNC_URL="https://script.google.com/macros/s/AKfycbx0je9UmexAL9L8Sr_49RChWwCNXfA1vAtqn6zWWDD1o6kgQlbnHtRblwPHRhAEkq-2cQ/exec";
 var CFGKEY="gest5:cfg",CKEY="gest5:cache";
 var $=function(i){return document.getElementById(i)};
@@ -347,7 +347,7 @@ function renderView(){
   }else if(st.view==="info"){
     $("hs").textContent="Informazioni";
     h='<h1>Informazioni</h1><div class="card"><b>Gestionale</b><small>Versione '+VERSION+'</small></div><div class="card"><b>Sincronizzazione</b><small id="sinfo"></small><small>'+D.mats.length+' materiali · '+D.hist.length+' lavori in cronologia</small></div>'+
-      '<div class="row2"><button id="rfr">Aggiorna ora</button><button id="lgo">Esci e cambia password</button></div>';
+      '<div class="row2"><button id="rfr">Aggiorna ora</button><button id="lgo">Esci da questo dispositivo</button></div>';
   }else if(st.view==="hist"&&st.hv===null){
     $("hs").textContent="Cronologia lavori";
     h='<h1>Cronologia lavori</h1><p class="s">I lavori esportati, dal più recente.</p>';
