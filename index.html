@@ -69,8 +69,8 @@ select.f{appearance:auto}
 <input type="file" id="fi" accept=".xlsx" hidden><input type="file" id="fd" accept=".xlsx" hidden>
 <script src="exceljs.min.js"></script>
 <script>
-var VERSION="5.6 · 21/12/2026";
-var SYNC_URL="https://script.google.com/macros/s/AKfycbx0je9UmexAL9L8Sr_49RChWwCNXfA1vAtqn6zWWDD1o6kgQlbnHtRblwPHRhAEkq-2cQ/exec";
+var VERSION="5.7 · 24/12/2026";
+var SYNC_URL="https://script.google.com/macros/s/AKfycbyum65TVNzjVNOwkYuT35QcELjxZngLBRA6DZ9g-B0nZq2WhrVfw4VBObx4pxIRqRzD0w/exec";
 var CFGKEY="gest5:cfg",CKEY="gest5:cache";
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
@@ -314,7 +314,8 @@ function buildXlsx(L,nome,data,note){
     row.getCell(1).numFmt="@";row.getCell(5).numFmt='#,##0.00 "€"';row.getCell(6).numFmt='#,##0.00 "€"'});
   var last=L.length+2,tr=ws.addRow(["","","","","Totale",{formula:"SUM(F3:F"+last+")"}]);
   tr.getCell(5).font={name:"Arial",bold:true};tr.getCell(6).font={name:"Arial",bold:true};tr.getCell(6).numFmt='#,##0.00 "€"';
-  [16,38,9,7,13,13].forEach(function(w,i){ws.getColumn(i+1).width=w});
+  var cw=14;L.forEach(function(r){if(!r.h&&r.c)cw=Math.max(cw,String(r.c).length*1.25+3)});   // il codice deve starci per intero anche in stampa (Arial è più larga della misura standard)
+  [Math.min(cw,40),38,9,7,13,13].forEach(function(w,i){ws.getColumn(i+1).width=w});
   if(note&&note.trim()){var nr=ws.addRow(["Note: "+note.trim()]);ws.mergeCells("A"+nr.number+":F"+nr.number);
     nr.getCell(1).font={name:"Arial"};nr.getCell(1).alignment={wrapText:true,vertical:"top"};nr.height=Math.max(1,Math.ceil(note.length/85)+(note.split("\n").length-1))*15+4}
   ws.eachRow(function(r,n){if(n>2&&n<=last+1)r.getCell(2).alignment={wrapText:true,vertical:"top"}});
