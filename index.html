@@ -61,7 +61,7 @@ select.f{appearance:auto}
 </style>
 </head><body>
 <header><div><button id="mn" aria-label="Menu">☰</button><b id="hs"></b><span id="sd" class="off"></span></div><div class="bar" id="bw"><i id="hb"></i></div></header>
-<div id="ov" hidden><nav id="dr"><p class="dt">Gestionale</p><button data-nav="new">Home</button><button data-nav="wiz">Lavoro in corso</button><button data-nav="hist">Cronologia lavori</button><button data-nav="mat">Tutti i materiali</button><button data-nav="ddt">Carico da DDT</button><button data-nav="info">Informazioni</button></nav></div>
+<div id="ov" hidden><nav id="dr"><p class="dt">Gestionale</p><button data-nav="new">Home</button><button data-nav="wiz">Lavoro in corso</button><button data-nav="hist">Cronologia lavori</button><button data-nav="mat">Tutti i materiali</button><button data-nav="ddt">Carico da DDT</button><button data-nav="pend">DDT da confermare</button><button data-nav="info">Informazioni</button></nav></div>
 <main id="m"></main>
 <footer id="ft"><button id="bk">Indietro</button><button id="nx" class="p">Avanti</button></footer>
 <div id="md" hidden><div id="mb"></div></div>
@@ -69,7 +69,7 @@ select.f{appearance:auto}
 <input type="file" id="fi" accept=".xlsx" hidden><input type="file" id="fd" accept=".xlsx" hidden>
 <script src="exceljs.min.js"></script>
 <script>
-var VERSION="5.7 · 24/12/2026";
+var VERSION="5.8 · 24/12/2026";
 var SYNC_URL="https://script.google.com/macros/s/AKfycbyum65TVNzjVNOwkYuT35QcELjxZngLBRA6DZ9g-B0nZq2WhrVfw4VBObx4pxIRqRzD0w/exec";
 var CFGKEY="gest5:cfg",CKEY="gest5:cache";
 var $=function(i){return document.getElementById(i)};
@@ -81,11 +81,11 @@ var nz=function(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,
 function toast(t){var e=$("ts");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},3500)}
 
 /* ---------- Dati (arrivano dal foglio Google) ---------- */
-var D={mats:[],hist:[],tpls:[]},rev="",cfg={pw:""},lastErr="",online=false,TI={},FQ={};
+var D={mats:[],hist:[],tpls:[],pend:[]},rev="",cfg={pw:""},lastErr="",online=false,TI={},FQ={};
 try{cfg.pw=String((JSON.parse(localStorage.getItem(CFGKEY)||"{}")).pw||"")}catch(e){}
 try{var c0=JSON.parse(localStorage.getItem(CKEY)||"null");if(c0&&c0.mats){D=c0;}}catch(e){}
 function reindex(){
-  TI={};FQ={};D.tpls=D.tpls||[];
+  TI={};FQ={};D.tpls=D.tpls||[];D.pend=D.pend||[];
   D.mats.forEach(function(m){(m.t||[]).forEach(function(t){(TI[t]=TI[t]||[]).push(m)})});
   D.hist.forEach(function(e){if(e.ann||e.job==="ddt")return;var seen={};(e.L||[]).forEach(function(r){if(r[0]!=="ORE"&&String(r[0]).charAt(0)!=="@"&&!seen[r[0]]){seen[r[0]]=1;FQ[r[0]]=(FQ[r[0]]||0)+1}})});
 }
@@ -104,7 +104,7 @@ async function call(body){
 }
 function takeSnap(r){
   rev=r.rev;if(!r.data)return false;
-  D={mats:r.data.mats,hist:r.data.hist,tpls:r.data.tpls||[]};reindex();
+  D={mats:r.data.mats,hist:r.data.hist,tpls:r.data.tpls||[],pend:r.data.pend||[]};reindex();
   try{localStorage.setItem(CKEY,JSON.stringify(D))}catch(e){}
   return true;
 }
@@ -239,6 +239,7 @@ function render(){
     h=(st.msg?'<p class="okm">'+esc(st.msg)+'</p>':'');
     if(!D.mats.length)h+='<p class="note">Il catalogo è vuoto. Apri il menu ☰ › Tutti i materiali › Importa Excel e carica il file del catalogo.</p>';
     if(st.done.length)h+='<p class="note">Stai aggiungendo un altro lavoro al foglio ('+esc(st.done.map(jobTitle).join(", "))+').</p><button id="unmore" class="card">← Non aggiungere altro: torna al riepilogo</button>';
+    if(D.pend.length&&!st.done.length)h+='<button class="card on" data-gopend="1"><b>'+D.pend.length+(D.pend.length===1?" DDT da confermare":" DDT da confermare")+'</b><small>Arrivati per mail: controlla e conferma per caricarli in magazzino</small></button>';
     h+='<h1>'+(st.done.length?"Quale template aggiungi?":"Che template vuoi usare?")+'</h1><p class="s">Scegli il tipo di lavoro.</p>';
     JOBS.forEach(function(l){h+='<button class="card'+(l[0]&&st.job===l[0]?" on":"")+(l[0]?"":" off")+'" '+(l[0]?'data-j="'+l[0]+'"':"disabled")+'>'+l[1]+(l[0]?"":"<small>in arrivo</small>")+'</button>';
       if(l[0]==="nuo")D.tpls.forEach(function(t){h+='<div style="display:flex;gap:8px"><button class="card'+(st.job==="nuo"&&st.tpl===t.nome?" on":"")+'" style="flex:1" data-tpl="'+esc(t.id)+'">'+esc(t.nome)+'<small>template salvato · '+t.L.length+' materiali</small></button><button class="card" style="width:auto" data-tdel="'+esc(t.id)+'" aria-label="Elimina template">✕</button></div>'})});
@@ -378,6 +379,24 @@ function renderView(){
     $("hs").textContent="Informazioni";
     h='<h1>Informazioni</h1><div class="card"><b>Gestionale</b><small>Versione '+VERSION+'</small></div><div class="card"><b>Sincronizzazione</b><small id="sinfo"></small><small>'+D.mats.length+' materiali · '+D.hist.length+' lavori in cronologia</small></div>'+
       '<div class="row2"><button id="rfr">Aggiorna ora</button><button id="lgo">Esci da questo dispositivo</button></div>';
+  }else if(st.view==="pend"){
+    var pe=st.pv?D.pend.filter(function(x){return x.id===st.pv})[0]:null;
+    $("hs").textContent="DDT da confermare";
+    if(!pe){
+      st.pv=null;h='<h1>DDT da confermare</h1><p class="s">I DDT arrivati per mail e letti in automatico. Solo dopo la tua conferma le quantità entrano in magazzino.</p>';
+      if(!D.pend.length)h+='<p class="s">Nessun DDT in attesa.</p>';
+      D.pend.slice().reverse().forEach(function(p){h+='<button class="card" data-pd="'+esc(p.id)+'"><b>'+esc(p.doc)+'</b><small>'+esc(p.data)+' · '+p.R.length+' righe'+(p.stato==="errore"?" · non letto":p.esito!=="ok"?" · da controllare":"")+'</small></button>'});
+    }else{
+      h='<h1>'+esc(pe.doc)+'</h1><p class="s">'+esc(pe.data)+(pe.sub?" · "+esc(pe.sub):"")+'</p>';
+      if(pe.stato==="errore")h+='<p class="note">Non sono riuscito a leggere questo DDT ('+esc(pe.esito)+'). Caricalo a mano con «Carico da DDT» oppure scartalo.</p>';
+      else{
+        if(pe.esito!=="ok")h+='<p class="note">Attenzione: '+esc(pe.esito)+(pe.tot!=null?" (totale documento "+fmt(pe.tot)+" €, somma righe "+fmt(pe.sum)+" €)":"")+'. Controlla le righe prima di confermare.</p>';
+        h+='<table><tr><th>Materiale</th><th class="n">Q.tà</th></tr>';
+        pe.R.forEach(function(x){h+='<tr><td>'+esc(x[1])+'<br><small style="color:#5b6b78">'+esc(x[0])+(findM(x[0],x[1])?"":" · nuovo")+'</small></td><td class="n">+'+x[3]+' '+esc(x[2])+'</td></tr>'});
+        h+='</table>';
+      }
+      h+='<div class="row2">'+(pe.stato==="attesa"?'<button id="pc" class="p">Conferma e carica</button>':'')+'<button id="px">Scarta</button><button id="pbk">Indietro</button></div>'+(pe.stato==="attesa"?'<p class="note">I codici nuovi vengono creati senza TAG: assegnali dopo da Tutti i materiali. «Scarta» non carica nulla.</p>':'');
+    }
   }else if(st.view==="hist"&&st.hv===null){
     $("hs").textContent="Cronologia lavori";
     h='<h1>Cronologia lavori</h1><p class="s">I lavori esportati e i carichi da DDT, dal più recente.</p>';
@@ -550,7 +569,7 @@ document.addEventListener("click",function(e){
     var n=t.closest("[data-nav]");
     if(n){var v=n.dataset.nav;closeMenu();
       if(v==="ddt"){$("fd").click();return}
-      if(v==="new"){var dd=st.data;st=fresh();st.data=dd}else{st.view=v;st.hv=null}
+      if(v==="new"){var dd=st.data;st=fresh();st.data=dd}else{st.view=v;st.hv=null;st.pv=null}
       if(v==="wiz"||v==="new")st.view="wiz";
       render();scrollTo(0,0)}
     return;
@@ -570,6 +589,10 @@ document.addEventListener("click",function(e){
     if(t.id==="mexp"){exportCatalog();return}
     var eb=t.closest("[data-e]");if(eb){openEdit(eb.dataset.e);return}
     var hb=t.closest("[data-h]");if(hb){st.hv=hb.dataset.h;render();return}
+    var pd=t.closest("[data-pd]");if(pd){st.pv=pd.dataset.pd;render();scrollTo(0,0);return}
+    if(t.id==="pbk"){st.pv=null;render();return}
+    if(st.pv&&(t.id==="pc"||t.id==="px")){var pid=st.pv;
+      send([{t:t.id==="pc"?"ddt.conf":"ddt.rej",id:pid}]).then(function(x){if(x.ok&&!x.skipped){st.pv=null;toast(t.id==="pc"?"Carico registrato in magazzino":"DDT scartato");render()}else toast(x.err==="offline"?"Sei offline: riprova con la connessione":"Non riuscito")});return}
     if(t.id==="more"){st.ml+=60;render();return}
     if(t.id==="rfr"){rev="";refresh().then(function(){toast("Aggiornato")});return}
     if(t.id==="lgo"){cfg.pw="";saveCfg();rev="";showLogin();return}
@@ -599,6 +622,7 @@ document.addEventListener("click",function(e){
   if(t.closest("input"))return;
   var ab=t.closest("[data-a]");if(ab){st.alt[ab.dataset.a]=1;render();return}
   var j=t.closest("[data-j]");if(j){if(st.job!==j.dataset.j){resetJob();st.job=j.dataset.j;if(!st.done.length)st.nome=NOMI[st.job]}if(D.mats.length)st.i=1;render();scrollTo(0,0);return}
+  if(t.closest("[data-gopend]")){st.view="pend";st.pv=null;render();scrollTo(0,0);return}
   var tp=t.closest("[data-tpl]");if(tp){var T0=D.tpls.filter(function(x){return x.id===tp.dataset.tpl})[0];if(!T0)return;
     resetJob();st.job="nuo";st.tpl=T0.nome;T0.L.forEach(function(l){if(get(l[0]))st.alt[l[0]]=l[1]});if(!st.done.length)st.nome=T0.nome;st.i=1;render();scrollTo(0,0);return}
   var td=t.closest("[data-tdel]");if(td){var T1=D.tpls.filter(function(x){return x.id===td.dataset.tdel})[0];if(!T1)return;
