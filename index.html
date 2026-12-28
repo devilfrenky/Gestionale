@@ -14,6 +14,8 @@ body{margin:0;font:400 16px/24px Rubik,system-ui,sans-serif;background:var(--bg)
 header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px 0;z-index:5}
 header>div:first-child{display:flex;align-items:center;gap:12px;min-height:44px}
 header b{font-size:15px;color:var(--t2);font-weight:400}
+#lg{height:32px;margin-left:auto}#lg:not([hidden])+#sd{margin-left:4px}@media(max-width:359px){#lg{height:26px}}@media(min-width:700px){header>div:first-child{position:relative}#lg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:38px;margin:0}#lg:not([hidden])+#sd{margin-left:auto}}
+#hs{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sv{margin-left:auto;flex:none;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--raised);font:500 15px Rubik;color:var(--t1)}#sv:not([hidden])~#sd{margin-left:4px;flex:none}td .rfi{display:block;width:100%;height:40px;margin-top:6px;padding:0 10px;text-align:left;font-size:15px}td .rfi[hidden]{display:none}td .gi{display:block}input[type=checkbox]{accent-color:var(--ac)}
 .bar{height:4px;background:var(--raised);border-radius:2px;margin:8px -16px 0;overflow:hidden;border-radius:0}
 .bar i{display:block;height:100%;background:var(--ac);border-radius:0 2px 2px 0;transition:width .3s var(--ease)}
 html{touch-action:manipulation}button,input,select,label{touch-action:manipulation}
@@ -78,8 +80,8 @@ select.f{appearance:auto}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}.dot.z{background:var(--bad)}.dot.l{background:#c98a1e}
 </style>
 </head><body>
-<header><div><button id="mn" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M4 5h16" />  <path d="M4 12h16" />  <path d="M4 19h16" /></svg></button><b id="hs"></b><span id="sd" class="off"></span></div><div class="bar" id="bw"><i id="hb"></i></div></header>
-<div id="ov" hidden><nav id="dr"><p class="dt">Gestionale</p><button data-nav="new"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span>Home</span></button><button data-nav="wiz"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" />  <path d="m18 15 4-4" />  <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></svg><span>Lavoro in corso</span></button><button data-nav="hist"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />  <path d="M3 3v5h5" />  <path d="M12 7v5l4 2" /></svg><span>Cronologia lavori</span></button><button data-nav="mat"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />  <path d="M12 22V12" />  <polyline points="3.29 7 12 12 20.71 7" />  <path d="m7.5 4.27 9 5.15" /></svg><span>Tutti i materiali</span></button><button data-nav="ddt"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />  <path d="M15 18H9" />  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />  <circle cx="17" cy="18" r="2" />  <circle cx="7" cy="18" r="2" /></svg><span>Carico da DDT</span></button><button data-nav="pend"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8" />  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />  <path d="m16 19 2 2 4-4" /></svg><span>DDT da confermare</span></button><button data-nav="info"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <circle cx="12" cy="12" r="10" />  <path d="M12 16v-4" />  <path d="M12 8h.01" /></svg><span>Informazioni</span></button></nav></div>
+<header><div><button id="mn" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M4 5h16" />  <path d="M4 12h16" />  <path d="M4 19h16" /></svg></button><b id="hs"></b><button id="sv" hidden>Salva</button><img id="lg" src="data:image/webp;base64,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" alt="Termoelle" hidden><span id="sd" class="off"></span></div><div class="bar" id="bw"><i id="hb"></i></div></header>
+<div id="ov" hidden><nav id="dr"><p class="dt">Gestionale</p><button data-nav="new"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span>Home</span></button><button data-nav="wip"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" />  <path d="m18 15 4-4" />  <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></svg><span>Lavori in corso</span></button><button data-nav="hist"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />  <path d="M3 3v5h5" />  <path d="M12 7v5l4 2" /></svg><span>Cronologia lavori</span></button><button data-nav="mat"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />  <path d="M12 22V12" />  <polyline points="3.29 7 12 12 20.71 7" />  <path d="m7.5 4.27 9 5.15" /></svg><span>Tutti i materiali</span></button><button data-nav="ddt"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />  <path d="M15 18H9" />  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />  <circle cx="17" cy="18" r="2" />  <circle cx="7" cy="18" r="2" /></svg><span>Carico da DDT</span></button><button data-nav="pend"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8" />  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />  <path d="m16 19 2 2 4-4" /></svg><span>DDT da confermare</span></button><button data-nav="info"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <circle cx="12" cy="12" r="10" />  <path d="M12 16v-4" />  <path d="M12 8h.01" /></svg><span>Informazioni</span></button></nav></div>
 <main id="m"></main>
 <footer id="ft"><button id="bk">Indietro</button><button id="nx" class="p">Avanti</button></footer>
 <div id="md" hidden><div id="mb"></div></div>
@@ -87,7 +89,7 @@ select.f{appearance:auto}
 <input type="file" id="fi" accept=".xlsx" hidden><input type="file" id="fd" accept=".xlsx" hidden>
 <script src="exceljs.min.js"></script>
 <script>
-var VERSION="6.0 · 27/12/2026";
+var VERSION="6.1 · 28/12/2026";
 var SYNC_URL="https://script.google.com/macros/s/AKfycbyum65TVNzjVNOwkYuT35QcELjxZngLBRA6DZ9g-B0nZq2WhrVfw4VBObx4pxIRqRzD0w/exec";
 var CFGKEY="gest5:cfg",CKEY="gest5:cache";
 var $=function(i){return document.getElementById(i)};
@@ -99,14 +101,17 @@ var nz=function(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,
 function toast(t){var e=$("ts");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},3500)}
 
 /* ---------- Dati (arrivano dal foglio Google) ---------- */
-var D={mats:[],hist:[],tpls:[],pend:[]},rev="",cfg={pw:""},lastErr="",online=false,TI={},FQ={};
+var IM={},HW=false;   // IM = materiale impegnato nei lavori in corso; HW = lo script Google gestisce i lavori in corso
+var D={mats:[],hist:[],tpls:[],pend:[],wip:[]},rev="",cfg={pw:""},lastErr="",online=false,TI={},FQ={};
 try{cfg.pw=String((JSON.parse(localStorage.getItem(CFGKEY)||"{}")).pw||"")}catch(e){}
 try{var c0=JSON.parse(localStorage.getItem(CKEY)||"null");if(c0&&c0.mats){D=c0;}}catch(e){}
 function reindex(){
-  TI={};FQ={};D.tpls=D.tpls||[];D.pend=D.pend||[];
+  TI={};FQ={};D.tpls=D.tpls||[];D.pend=D.pend||[];D.wip=D.wip||[];IM={};
+  D.wip.forEach(function(x){var t=totL(x.L);Object.keys(t).forEach(function(id){(IM[id]=IM[id]||[]).push({w:x.id,n:x.nome,q:t[id]})})});
   D.mats.forEach(function(m){(m.t||[]).forEach(function(t){(TI[t]=TI[t]||[]).push(m)})});
   D.hist.forEach(function(e){if(e.ann||e.job==="ddt")return;var seen={};(e.L||[]).forEach(function(r){if(r[0]!=="ORE"&&String(r[0]).charAt(0)!=="@"&&!seen[r[0]]){seen[r[0]]=1;FQ[r[0]]=(FQ[r[0]]||0)+1}})});
 }
+function totL(L){var t={};(L||[]).forEach(function(r){if(String(r[0]).charAt(0)!=="@")t[r[0]]=(t[r[0]]||0)+r[1]});return t}
 var get=function(id){for(var i=0;i<D.mats.length;i++)if(D.mats[i].id===id)return D.mats[i];return null};
 var by=function(tag){return TI[tag]||[]};
 function byFreq(list){return list.map(function(m,i){return[m,i]}).sort(function(a,b){return (FQ[b[0].id]||0)-(FQ[a[0].id]||0)||a[1]-b[1]}).map(function(x){return x[0]})}
@@ -122,7 +127,7 @@ async function call(body){
 }
 function takeSnap(r){
   rev=r.rev;if(!r.data)return false;
-  D={mats:r.data.mats,hist:r.data.hist,tpls:r.data.tpls||[],pend:r.data.pend||[]};reindex();
+  D={mats:r.data.mats,hist:r.data.hist,tpls:r.data.tpls||[],pend:r.data.pend||[],wip:r.data.wip||[]};HW=!!r.data.wip;reindex();
   try{localStorage.setItem(CKEY,JSON.stringify(D))}catch(e){}
   return true;
 }
@@ -204,7 +209,7 @@ var TAGJOB=(function(){
 var NOMI={};JOBS.forEach(function(j){if(j[0])NOMI[j[0]]=j[1]});
 
 /* ---------- Stato del lavoro in corso ---------- */
-function fresh(){return{job:null,tipo:null,pick:{},multi:{},alt:{},q:"",ore:0,due:false,data:new Date().toISOString().slice(0,10),nome:"",i:0,view:"wiz",hv:null,mq:"",mf:"",ml:60,msg:"",xid:"",note:"",done:[],tpl:""}}
+function fresh(){return{job:null,tipo:null,pick:{},multi:{},alt:{},q:"",ore:0,due:false,data:new Date().toISOString().slice(0,10),nome:"",i:0,view:"wiz",hv:null,mq:"",mf:"",ml:60,msg:"",xid:"",note:"",done:[],tpl:"",wid:"",wb:[],wL:[],wnew:false,wsig:"",wbusy:false}}
 var st=fresh();
 function steps(){return stepsOf(st.job,st.tipo)}
 /* Un foglio può contenere più lavori in cascata: st.done = lavori già completati, st = lavoro in corso. */
@@ -230,9 +235,13 @@ function lines(){
   return O;
 }
 function consMap(){var M={};lines().forEach(function(r){if(!r.h)M[r.id]=(M[r.id]||0)+r.q});return M}
+function impOf(id,all){var o={q:0,n:[]};(IM[id]||[]).forEach(function(x){if(all||x.w!==st.wid){o.q+=x.q;o.n.push(x.n)}});return o}
+function impTxt(o){return o.q>0?" · "+fmt(o.q)+(o.q===1?" impegnato":" impegnati")+" ("+esc(o.n.slice(0,2).join(", "))+(o.n.length>2?" e altri "+(o.n.length-2):"")+")":""}
 function gi(m,cons){
-  if(!m.c)return"";var s=m.s,q=cons[m.id]||0,n=s-q;
-  return '<small class="gi'+(n<0?" neg":"")+'"><i class="dot'+(s<=0?" z":"")+'"></i>Giacenza '+fmt(s)+(q>0?" → "+fmt(n):"")+" "+esc(m.um)+(n<0?" (insufficiente)":"")+(FQ[m.id]?" · usato in "+FQ[m.id]+(FQ[m.id]===1?" lavoro":" lavori"):"")+'</small>';
+  var im=impOf(m.id),gia=0;if(steps()[st.i].k!=="riep")st.done.forEach(function(js,ji){linesOf(js,ji).forEach(function(r){if(r.id===m.id)gia+=r.q})});
+  var ex=impTxt(im)+(gia>0?" · già in questo lavoro: "+fmt(gia):"");
+  if(!m.c)return ex?'<small class="gi">'+ex.slice(3)+'</small>':"";var s=m.s,q=cons[m.id]||0,n=s-q;
+  return '<small class="gi'+(n<im.q?" neg":"")+'"><i class="dot'+(s<=0?" z":"")+'"></i>Giacenza '+fmt(s)+(q>0?" → "+fmt(n):"")+" "+esc(m.um)+(n<0?" (insufficiente)":"")+(FQ[m.id]?" · usato in "+FQ[m.id]+(FQ[m.id]===1?" lavoro":" lavori"):"")+ex+'</small>';
 }
 var cd=function(m){return m.c?esc(m.c):"senza codice"};
 function qtyBox(id,q,um,step){
@@ -248,11 +257,13 @@ function results(){
   return h;
 }
 function render(){
+  $("lg").hidden=!(cfg.pw&&st.view==="wiz"&&st.i===0); // logo solo nella Home
+  $("sv").hidden=!(cfg.pw&&st.view==="wiz"&&st.i>0&&st.job);
   $("ft").style.display=st.view==="wiz"&&cfg.pw?"flex":"none";$("bw").style.display=st.view==="wiz"?"block":"none";
   if(!cfg.pw){showLogin();return}
   if(st.view!=="wiz"){renderView();return}
   var S=steps(),p=S[st.i],h="",ok=true,cons=consMap();
-  $("hs").textContent="Passo "+(st.i+1)+(st.job?" di "+S.length:"");
+  $("hs").textContent=(st.wid?"":"Passo ")+(st.i+1)+(st.job?" di "+S.length:"")+(st.wid?" · "+st.nome:"");
   $("hb").style.width=((st.i+1)/S.length*100)+"%";
   if(p.k==="lav"){
     h=(st.msg?'<p class="okm">'+esc(st.msg)+'</p>':'');
@@ -285,13 +296,14 @@ function render(){
     $("m").innerHTML=h;
   }else if(p.k==="riep"){
     var L=lines();
+    var wx=wipOf(st.wid),arr=wx?wx.A||{}:{};
     h='<h1>Riepilogo</h1><p class="s">Puoi correggere le quantità prima di esportare.</p><table><tr><th>Materiale</th><th class="n">Q.tà</th></tr>';
-    L.forEach(function(r){if(r.h){h+='<tr><td colspan="2" style="background:var(--raised)"><b>'+esc(r.d)+'</b></td></tr>';return}h+='<tr><td>'+esc(r.d)+'<br><small style="color:var(--t3)">'+(r.nc?"":esc(r.c))+'</small>'+(r.id==="ORE"?"":gi(get(r.id),cons))+'</td><td class="n"><input type="number" step="'+(r.id==="ORE"?0.5:1)+'" min="0" value="'+r.q+'" data-r="'+r.ji+'|'+esc(r.id)+'"> '+esc(r.um)+'</td></tr>'});
+    L.forEach(function(r){if(r.h){h+='<tr><td colspan="2" style="background:var(--raised)"><b>'+esc(r.d)+'</b></td></tr>';return}h+='<tr><td>'+esc(r.d)+'<br><small style="color:var(--t3)">'+(r.nc?"":esc(r.c))+(arr[r.id]>0?(r.nc?"":" · ")+"arrivati da DDT: "+fmt(arr[r.id]):"")+'</small>'+(r.id==="ORE"?"":gi(get(r.id),cons))+'</td><td class="n"><input type="number" step="'+(r.id==="ORE"?0.5:1)+'" min="0" value="'+r.q+'" data-r="'+r.ji+'|'+esc(r.id)+'"> '+esc(r.um)+'</td></tr>'});
     h+='</table>';
     if(!L.length)h+='<p class="s">Non hai ancora scelto nessun materiale.</p>';
     h+='<label>Note (facoltative, finiscono nell\'Excel)</label><textarea class="f" id="nt" rows="3" maxlength="500" placeholder="Per esempio: da tornare per il collaudo…">'+esc(st.note)+'</textarea>';
-    h+='<label>Data</label><input class="f" type="date" id="dt" value="'+st.data+'"><label>Nome file</label><input class="f" id="nm" value="'+esc(st.nome)+'">';
-    h+='<p class="note">I prezzi non si vedono qui: compaiono solo nell\'Excel esportato. Premendo «Esporta Excel» le giacenze si scalano e il lavoro viene salvato in cronologia.</p>';
+    h+='<label>Data</label><input class="f" type="date" id="dt" value="'+st.data+'"><label>Riferimento (è anche il nome del file)</label><input class="f" id="nm" value="'+esc(st.nome)+'">';
+    h+='<p class="note" style="margin-top:16px">I prezzi non si vedono qui: compaiono solo nell\'Excel esportato. Premendo «Esporta Excel» le giacenze si scalano e il lavoro passa in cronologia. «Salva» invece lo tiene nei Lavori in corso, visibile a tutti.</p><div class="row2"><button id="wsv">Salva</button>'+(st.wid?'<button id="wdel">Elimina lavoro</button>':'')+'</div>';
     $("m").innerHTML=h;ok=L.some(function(x){return !x.h});
   }else if(p.multi){
     h='<h1>'+p.t+'</h1><p class="s">'+(p.sub||"Metti la quantità che serve. Lascia 0 le voci che non usi.")+'</p>';
@@ -349,15 +361,109 @@ function download(buf,name){
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
   a.download=name;document.body.appendChild(a);a.click();a.remove();
 }
+/* ---------- Lavori in corso (condivisi) ---------- */
+function wipOf(id){return id?D.wip.filter(function(x){return x.id===id})[0]:null}
+function wipByName(n){var k=n.trim().replace(/\s+/g," ").toLowerCase();return D.wip.filter(function(x){return x.nome.toLowerCase()===k})[0]}
+function rnd(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+/* Righe salvate: [id, quantità, pagina] con pagina = "" (più materiali), "+" (altro materiale) o la pagina a scelta singola. */
+function wipRows(){
+  var R=[];
+  st.done.concat([st]).forEach(function(js){
+    if(!js.job)return;R.push([mkOf(js),1,""]);
+    Object.keys(js.pick).forEach(function(k){if(js.pick[k].q>0)R.push([js.pick[k].id,js.pick[k].q,k])});
+    Object.keys(js.multi).forEach(function(id){if(js.multi[id]>0)R.push([id,js.multi[id],""])});
+    Object.keys(js.alt).forEach(function(id){if(js.alt[id]>0)R.push([id,js.alt[id],"+"])});
+    if(js.ore>0)R.push(["ORE",js.ore,""]);
+  });
+  return R;
+}
+function wipSegs(L){
+  var segs=[],cur=null,mk=function(j,t,d,n){cur={job:j,tipo:t,due:d,tpl:n,pick:{},multi:{},alt:{},ore:0};segs.push(cur)};
+  (L||[]).forEach(function(l){
+    if(String(l[0]).charAt(0)==="@"){var f=String(l[0]).slice(1).split("|");mk(f[0]||"nuo",f[1]?+f[1]:null,f[2]==="1",f.slice(3).join("|"));return}
+    if(!cur)mk("nuo",null,false,"");
+    if(l[0]==="ORE")cur.ore=l[1];else if(!get(l[0]))return;
+    else if(l[2]==="+")cur.alt[l[0]]=l[1];else if(!l[2])cur.multi[l[0]]=l[1];else cur.pick[l[2]]={id:l[0],q:l[1]}});
+  return segs;
+}
+function wipSig(){return JSON.stringify([st.nome,st.data,st.note,wipRows()])}
+function dirty(){return !!st.job&&wipRows().some(function(r){return r[0].charAt(0)!=="@"})&&wipSig()!==st.wsig}
+function openWip(x){
+  var n=fresh(),s=wipSegs(x.L),last=s.pop()||wipSegs([["@nuo||0|",1,""]])[0];
+  n.done=s;JF.forEach(function(k){n[k]=last[k]});n.nome=x.nome;n.data=x.data||n.data;n.note=x.n||"";n.wid=x.id;n.wb=[x.r];n.wL=x.L;
+  st=n;st.i=steps().length-1;st.wsig=wipSig();render();scrollTo(0,0);
+}
+/* Allinea il lavoro aperto se un altro telefono o un DDT l'ha cambiato: le quantità nuove si aggiungono a quelle in corso. */
+function syncWip(){
+  if(!st.wid||st.wbusy||!HW)return;
+  var x=wipOf(st.wid);
+  if(!x){if(st.wnew)return;st.wid="";st.wb=[];st.wsig="";
+    dlg('<h2>Lavoro non più in corso</h2><p class="s">«'+esc(st.nome)+'» è stato esportato o eliminato da un altro dispositivo. Se lo esporti di nuovo, le giacenze si scalano due volte.</p><div class="row2"><button id="wg_x" class="p">Chiudi</button><button id="wg_k">Tienilo come nuovo</button></div>',function(){
+      $("wg_x").onclick=function(){closeDlg();st=fresh();st.view="wip";render()};$("wg_k").onclick=function(){closeDlg();render()}});return}
+  if(st.wb.indexOf(x.r)>=0){st.wnew=false;st.wL=x.L;return}
+  var a=totL(st.wL),b=totL(x.L),n=0;
+  Object.keys(b).forEach(function(id){var d=Math.round((b[id]-(a[id]||0))*100)/100;if(d>0){n++;if(id==="ORE")st.ore+=d;else st.alt[id]=Math.round(((st.alt[id]||0)+d)*100)/100}});
+  st.wb=[x.r];st.wL=x.L;st.wnew=false;
+  if(n)toast("Il lavoro è stato aggiornato da un altro dispositivo o da un DDT: ho aggiunto le novità");
+}
+var SV=Promise.resolve();
+function saveWip(){SV=SV.then(doSaveWip).catch(function(e){console.error(e);toast("Non salvato: errore")});return SV}
+async function doSaveWip(){
+  var s=st;if(!s.job)return;
+  if(!s.wid){s.wid=rnd("w");s.wnew=true;s.wb=[];s.wL=[]}
+  var sig=wipSig(),L=wipRows(),tok=rnd("r"),b=s.wb.slice(-5);s.wb=b.concat(tok);
+  var r=await send([{t:"wip.put",h:{id:s.wid,nome:s.nome,data:s.data,L:L,n:(s.note||"").trim(),r:tok,b:b,nw:s.wnew?1:0}}]);
+  if(r.ok&&!r.skipped){s.wnew=false;s.wL=L;s.wsig=sig;toast("Salvato nei lavori in corso");if(st===s&&$("md").hidden)render();return}
+  if(!r.ok){toast(r.err==="offline"?"Sei offline: lavoro non salvato":"Lavoro non salvato. Riprova.");return}
+  if(st===s){syncWip();if($("md").hidden)render();toast("Il lavoro era cambiato nel frattempo: controlla e salva di nuovo")}
+}
+function needScript(){if(HW||!online)return false;toast("Prima va aggiornato lo script Google");return true}
+function askSave(){
+  if(!st.job||needScript())return;
+  var def=!st.nome.trim()||st.nome===st.tpl||Object.keys(NOMI).some(function(k){return NOMI[k]===st.nome}),same=wipByName(st.nome);
+  if(st.wid){if(same&&same.id!==st.wid){toast("C'è già un altro lavoro in corso con questo riferimento");return}if(!st.nome.trim()){toast("Scrivi un riferimento");return}saveWip();return}
+  if(!def&&!same){saveWip();return}
+  dlg('<h2>Salva nei lavori in corso</h2><p class="s">Il riferimento serve a ritrovarlo, per esempio il nome del cliente.</p><input class="f" id="w_n" maxlength="60" placeholder="Riferimento" value="'+esc(def?"":st.nome)+'"><p class="note" id="w_m" style="margin:12px 0 0" hidden></p><div class="row2"><button id="w_ok" class="p">Salva</button><button id="w_no">Annulla</button></div>',function(){
+    var join="";
+    $("w_no").onclick=closeDlg;
+    $("w_n").oninput=function(){join="";$("w_m").hidden=true;$("w_ok").textContent="Salva"};
+    $("w_ok").onclick=function(){
+      var n=$("w_n").value.trim().replace(/\s+/g," ");if(!n){$("w_n").focus();return}
+      var x=wipByName(n);
+      if(x&&join!==x.id){join=x.id;$("w_m").textContent="«"+x.nome+"» è già nei lavori in corso. Vuoi aggiungere questi materiali a quel lavoro?";$("w_m").hidden=false;$("w_ok").textContent="Aggiungi a quello";return}
+      closeDlg();
+      if(x){st.done=wipSegs(x.L).concat(st.done);st.nome=x.nome;st.note=[x.n,st.note].filter(Boolean).join("\n").slice(0,500);st.wid=x.id;st.wb=[x.r];st.wL=x.L;st.wnew=false;st.i=steps().length-1;render();scrollTo(0,0)}
+      else st.nome=n;
+      saveWip().then(function(){if(x)toast("Lavori uniti: controlla che non ci siano doppioni")});
+    }});
+}
+/* In un lavoro già salvato, scegliere un altro template aggiunge: non cancella il materiale che c'è. */
+function keepSeg(){if(st.wid&&st.job&&linesOf(st,0).length)st.done.push(snap())}
+
+/* Riferimenti sul carico DDT: RF.g = tutto il DDT, RF.r = eccezioni sulle singole righe ("" = magazzino). */
+var RF={k:"",g:"",on:false,r:{}};
+function rfHead(k){
+  if(RF.k!==k)RF={k:k,g:"",on:false,r:{}};
+  return '<label>Riferimento (facoltativo, per esempio il cliente)</label><input class="f" data-rf="g" list="wl" maxlength="60" placeholder="Nessuno: solo magazzino" value="'+esc(RF.g)+'"><datalist id="wl">'+D.wip.map(function(x){return'<option value="'+esc(x.nome)+'">'}).join("")+'</datalist>'+
+    '<label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="rfon" style="width:22px;height:22px"'+(RF.on?" checked":"")+'>Riferimenti diversi sulle righe</label>';
+}
+function rfRaw(i){return RF.on&&RF.r[i]!==undefined?RF.r[i]:RF.g}
+function rfVal(i){return rfRaw(i).trim().replace(/\s+/g," ")}
+function rfCell(i){return '<input class="f rfi" data-rf="'+i+'" list="wl" maxlength="60" placeholder="Magazzino" aria-label="Riferimento della riga" value="'+esc(rfRaw(i))+'"'+(RF.on?"":" hidden")+'>'}
+
 async function exportJob(){
+  $("nx").disabled=true;await SV;
   var L=lines();if(!L.length)return;
   var J0=st.done.length?st.done[0]:st;
   if(!st.xid)st.xid="h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   var h={id:st.xid,ts:new Date().toISOString(),nome:st.nome||"Lavoro",data:st.data,job:J0.job,tipo:J0.tipo===null?"":String(J0.tipo),due:J0.due?1:0,L:L.map(function(r){return r.h?[r.mk,1,0]:[r.id,r.q,r.p||0]}),n:(st.note||"").trim().slice(0,500)};
-  $("nx").disabled=true;
+  if(st.wid&&!st.wnew){h.w=st.wid;h.b=st.wb}
+  st.wbusy=true;
   var r=await send([{t:"job.export",h:h}]);
   var saved=r.ok&&(!r.skipped||D.hist.some(function(e){return e.id===h.id}));
-  if(!saved){$("nx").disabled=false;toast(r.err==="offline"?"Sei offline: l'esportazione aggiorna le giacenze condivise. Riprova con la connessione.":"Salvataggio non riuscito. Riprova.");return}
+  if(!saved){st.wbusy=false;$("nx").disabled=false;
+    if(r.ok&&h.w){syncWip();if($("md").hidden)render();toast("Il lavoro è cambiato nel frattempo: controlla e premi di nuovo Esporta");return}
+    toast(r.err==="offline"?"Sei offline: l'esportazione aggiorna le giacenze condivise. Riprova con la connessione.":"Salvataggio non riuscito. Riprova.");return}
   try{download(await buildXlsx(L,h.nome,h.data,h.n),fname(h.nome))}catch(e){toast("Lavoro salvato, ma il file non è stato creato: scaricalo di nuovo dalla cronologia.")}
   var data=st.data,n=L.filter(function(r){return !r.nc}).length;
   st=fresh();st.data=data;st.msg="Excel esportato e salvato in cronologia. Giacenze aggiornate ("+n+" materiali scalati).";render();scrollTo(0,0);
@@ -368,7 +474,7 @@ function histLines(e){
   return (e.L||[]).map(function(r){var m=get(r[0]);
     if(String(r[0]).charAt(0)==="@"){var f=String(r[0]).slice(1).split("|");return{id:r[0],h:1,d:f.slice(3).join("|")||NOMI[f[0]]||"Lavoro",um:"",p:0,q:1,nc:true}}
     if(r[0]==="ORE")return{id:"ORE",c:"ORE",d:r[2]>35?"Manodopera - uscita in 2 persone":"Manodopera",um:"ore",p:r[2],q:r[1],nc:true};
-    return{id:r[0],c:m?m.c:r[0],d:m?m.d:r[0],um:m?m.um:"",p:r[2],q:r[1],nc:m?!m.c:false};
+    return{id:r[0],c:m?m.c:r[0],d:m?m.d:r[0],um:m?m.um:"",p:r[2],q:r[1],nc:m?!m.c:false,rf:r[3]||""};
   });
 }
 function tagsUsed(){var a=[];TAGJOB.forEach(function(j){j[1].forEach(function(t){if(a.indexOf(t)<0)a.push(t)})});Object.keys(TI).forEach(function(t){if(a.indexOf(t)<0)a.push(t)});return a}
@@ -380,7 +486,7 @@ function matList(){
     return (m.t||[]).indexOf(st.mf)>=0;
   }),h="";
   all.slice(0,st.ml).forEach(function(m){
-    h+='<button class="mr" data-e="'+esc(m.id)+'"><div><b>'+esc(m.d)+'</b><small>'+cd(m)+(m.t&&m.t.length?" · "+esc(m.t.join(" · ")):"")+'</small></div><div class="r">'+(m.c?'<span class="gi'+(m.s<=0?" neg":"")+'">'+fmt(m.s)+" "+esc(m.um)+'</span>':"<span>–</span>")+'<small>'+(m.p?eur(m.p):"–")+'</small></div></button>'});
+    h+='<button class="mr" data-e="'+esc(m.id)+'"><div><b>'+esc(m.d)+'</b><small>'+cd(m)+(m.t&&m.t.length?" · "+esc(m.t.join(" · ")):"")+impTxt(impOf(m.id,true))+'</small></div><div class="r">'+(m.c?'<span class="gi'+(m.s<=0?" neg":"")+'">'+fmt(m.s)+" "+esc(m.um)+'</span>':"<span>–</span>")+'<small>'+(m.p?eur(m.p):"–")+'</small></div></button>'});
   if(!all.length)h='<p class="s">Nessun materiale trovato.</p>';
   if(all.length>st.ml)h+='<div class="row2"><button id="more">Mostra altri ('+(all.length-st.ml)+')</button></div>';
   return '<p class="s">'+all.length+' materiali</p>'+h;
@@ -398,6 +504,14 @@ function renderView(){
     $("hs").textContent="Informazioni";
     h='<h1>Informazioni</h1><div class="card"><b>Gestionale</b><small>Versione '+VERSION+'</small></div><div class="card"><b>Sincronizzazione</b><small id="sinfo"></small><small>'+D.mats.length+' materiali · '+D.hist.length+' lavori in cronologia</small></div>'+
       '<div class="row2"><button id="rfr">Aggiorna ora</button><button id="lgo">Esci da questo dispositivo</button></div>';
+  }else if(st.view==="wip"){
+    $("hs").textContent="Lavori in corso";
+    h='<h1>Lavori in corso</h1><p class="s">In attesa di essere completati ed esportati. Il materiale resta impegnato finché non li esporti.</p>';
+    if(online&&!HW)h+='<p class="note">Per usare questa pagina va prima aggiornato lo script Google.</p>';
+    if(dirty())h+='<button class="card on" id="wcont"><b>'+esc(st.nome||"Lavoro aperto")+'</b><small>Aperto su questo dispositivo, modifiche non salvate: tocca per continuare</small></button>';
+    if(!D.wip.length&&HW)h+='<p class="s">Nessun lavoro in corso. Compaiono qui i lavori salvati con «Salva» e il materiale dei DDT caricato con un riferimento.</p>';
+    D.wip.slice().sort(function(a,b){return a.ts<b.ts?1:-1}).forEach(function(x){var n=Object.keys(totL(x.L)).filter(function(k){return k!=="ORE"}).length,a=Object.keys(x.A||{}).length;
+      h+='<button class="card" data-w="'+esc(x.id)+'"><b>'+esc(x.nome)+'</b><small>'+n+(n===1?" materiale":" materiali")+(a?" · "+a+" da DDT":"")+' · dal '+dstr(x.ts)+'</small></button>'});
   }else if(st.view==="pend"){
     var pe=st.pv?D.pend.filter(function(x){return x.id===st.pv})[0]:null;
     $("hs").textContent="DDT da confermare";
@@ -410,8 +524,9 @@ function renderView(){
       if(pe.stato==="errore")h+='<p class="note">Non sono riuscito a leggere questo DDT ('+esc(pe.esito)+'). Caricalo a mano con «Carico da DDT» oppure scartalo.</p>';
       else{
         if(pe.esito!=="ok")h+='<p class="note">Attenzione: '+esc(pe.esito)+(pe.tot!=null?" (totale documento "+fmt(pe.tot)+" €, somma righe "+fmt(pe.sum)+" €)":"")+'. Controlla le righe prima di confermare.</p>';
+        if(HW)h+=rfHead(pe.id);
         h+='<table><tr><th>Materiale</th><th class="n">Q.tà</th></tr>';
-        pe.R.forEach(function(x){h+='<tr><td>'+esc(x[1])+'<br><small style="color:var(--t3)">'+esc(x[0])+(findM(x[0],x[1])?"":" · nuovo")+'</small></td><td class="n">+'+x[3]+' '+esc(x[2])+'</td></tr>'});
+        pe.R.forEach(function(x,xi){h+='<tr><td>'+esc(x[1])+'<br><small style="color:var(--t3)">'+esc(x[0])+(findM(x[0],x[1])?"":" · nuovo")+'</small>'+(HW?rfCell(xi):"")+'</td><td class="n">+'+x[3]+' '+esc(x[2])+'</td></tr>'});
         h+='</table>';
       }
       h+='<div class="row2">'+(pe.stato==="attesa"?'<button id="pc" class="p">Conferma e carica</button>':'')+'<button id="px">Scarta</button><button id="pbk">Indietro</button></div>'+(pe.stato==="attesa"?'<p class="note">I codici nuovi vengono creati senza TAG: assegnali dopo da Tutti i materiali. «Scarta» non carica nulla.</p>':'');
@@ -428,16 +543,16 @@ function renderView(){
     var dd=e.job==="ddt";
     $("hs").textContent=dd?"Dettaglio carico DDT":"Dettaglio lavoro";
     h='<h1>'+esc(e.nome)+'</h1><p class="s">'+dstr(e.ts)+(e.ann?(dd?" · annullato, quantità tolte":" · annullato, giacenze restituite"):"")+'</p><table><tr><th>Materiale</th><th class="n">Q.tà</th></tr>';
-    histLines(e).forEach(function(r){if(r.h){h+='<tr><td colspan="2" style="background:var(--raised)"><b>'+esc(r.d)+'</b></td></tr>';return}h+='<tr><td>'+esc(r.d)+'<br><small style="color:var(--t3)">'+(r.nc?"":esc(r.c))+'</small></td><td class="n">'+(dd?"+":"")+r.q+' '+esc(r.um)+'</td></tr>'});
+    histLines(e).forEach(function(r){if(r.h){h+='<tr><td colspan="2" style="background:var(--raised)"><b>'+esc(r.d)+'</b></td></tr>';return}h+='<tr><td>'+esc(r.d)+'<br><small style="color:var(--t3)">'+(r.nc?"":esc(r.c))+(r.rf?(r.nc?"":" · ")+"per "+esc(r.rf):"")+'</small></td><td class="n">'+(dd?"+":"")+r.q+' '+esc(r.um)+'</td></tr>'});
     if(e.n)h+='</table><p class="s" style="white-space:pre-wrap"><b>Nota:</b> '+esc(e.n)+'</p><table>';
-    if(dd)h+='</table><div class="row2">'+(e.ann?'':'<button id="hc" class="p">Annulla carico</button>')+'<button id="hb2">Indietro</button></div><p class="note">«Annulla carico» toglie le quantità aggiunte da questo DDT. I costi aggiornati restano quelli del DDT.</p>';
+    if(dd)h+='</table><div class="row2">'+(e.ann?'':'<button id="hc" class="p">Annulla carico</button>')+'<button id="hb2">Indietro</button></div><p class="note">«Annulla carico» toglie le quantità aggiunte da questo DDT, anche dai lavori in corso. I costi aggiornati restano quelli del DDT.</p>';
     else{h+='</table><div class="row2"><button id="hx">Scarica di nuovo Excel</button>'+(e.ann?'':'<button id="hr" class="p">Riapri e modifica</button><button id="hc">Annulla lavoro</button>')+'<button id="hb2">Indietro</button></div>';
     h+='<p class="note">«Riapri e modifica» e «Annulla lavoro» restituiscono le giacenze scalate da questo lavoro. Riaprendolo, le giacenze si scalano di nuovo quando lo esporti.</p>'}
   }
   $("m").innerHTML=h;status();
 }
 function showLogin(msg){
-  $("ft").style.display="none";$("bw").style.display="none";$("hs").textContent="Gestionale";
+  $("lg").hidden=true;$("sv").hidden=true;$("ft").style.display="none";$("bw").style.display="none";$("hs").textContent="Gestionale";
   $("m").innerHTML='<h1>Accesso</h1><p class="s">Inserisci la password condivisa.</p>'+(msg?'<p class="note">'+esc(msg)+'</p>':'')+'<input class="f" id="pw" type="password" placeholder="Password" autocomplete="current-password"><div class="row2"><button id="pwgo" class="p">Entra</button></div><p class="s" id="pwm"></p>';
 }
 async function login(){
@@ -544,8 +659,8 @@ async function loadDdt(file){
   rows.forEach(function(r){var q=parseFloat(String(r[4]).replace(",","."));if(isFinite(q)&&q>0)ok.push({c:r[0],d:r[1],um:r[2],p:r[3],q:q,t:r[5],g:r[6]});else bad++});
   if(!ok.length){toast("Nessuna riga con la quantità: scrivila nella colonna GIACENZA o QUANTITÀ");return}
   var base="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome=file.name.replace(/\.xlsx$/i,"").replace(/_/g," ").trim()||"Carico DDT";
-  var h='<h2>Carico da DDT</h2><p class="s">Le quantità vengono <b>aggiunte</b> alla giacenza e il costo ultimo viene aggiornato. I codici nuovi vengono creati.</p><input class="f" id="d_n" value="'+esc(nome)+'"><table><tr><th>Materiale</th><th class="n">Q.tà</th></tr>';
-  ok.forEach(function(x){h+='<tr><td>'+esc(x.d)+'<br><small style="color:var(--t3)">'+esc(x.c||"senza codice")+(findM(x.c,x.d)?"":" · nuovo")+'</small></td><td class="n">+'+x.q+' '+esc(x.um||"")+'</td></tr>'});
+  var h='<h2>Carico da DDT</h2><p class="s">Le quantità vengono <b>aggiunte</b> alla giacenza e il costo ultimo viene aggiornato. I codici nuovi vengono creati.</p><label>Nome del carico</label><input class="f" id="d_n" value="'+esc(nome)+'">'+(HW?rfHead(base):"")+'<table><tr><th>Materiale</th><th class="n">Q.tà</th></tr>';
+  ok.forEach(function(x,xi){h+='<tr><td>'+esc(x.d)+'<br><small style="color:var(--t3)">'+esc(x.c||"senza codice")+(findM(x.c,x.d)?"":" · nuovo")+'</small>'+(HW?rfCell(xi):"")+'</td><td class="n">+'+x.q+' '+esc(x.um||"")+'</td></tr>'});
   h+='</table>'+(bad?'<p class="note">'+bad+' righe senza quantità non vengono caricate.</p>':'')+'<p class="s" id="ipg"></p><div class="row2"><button id="d_ok" class="p">Carica in magazzino</button><button id="d_no">Annulla</button></div>';
   dlg(h,function(){
     $("d_no").onclick=closeDlg;
@@ -553,14 +668,14 @@ async function loadDdt(file){
       $("d_ok").disabled=true;$("ipg").textContent="Caricamento…";
       var res=await send(packRows(ok.map(function(x){return[x.c,x.d,x.um,x.p,"",x.t,x.g]})));
       if(res.ok){
-        var L=[],ts=new Date().toISOString(),nm=($("d_n").value||"").trim()||nome;
-        ok.forEach(function(x){var m=findM(x.c,x.d);if(m)L.push([m.id,x.q,parseFloat(String(x.p).replace(",","."))||0])});
+        var rif=false,L=[],ts=new Date().toISOString(),nm=($("d_n").value||"").trim()||nome;
+        ok.forEach(function(x,xi){var m=findM(x.c,x.d),v=HW?rfVal(xi):"";if(v)rif=true;if(m)L.push([m.id,x.q,parseFloat(String(x.p).replace(",","."))||0].concat(v?[v]:[]))});
         var ops=[],cur=[],mk=function(){return{t:"ddt.load",h:{id:base+(ops.length?"-"+ops.length:""),ts:ts,nome:nm+(ops.length?" (parte "+(ops.length+1)+")":""),data:ts.slice(0,10),L:cur}}};
         L.forEach(function(l){cur.push(l);if(sz(mk())>1400&&cur.length>1){cur.pop();ops.push(mk());cur=[l]}});
         if(cur.length)ops.push(mk());
         res=await send(ops);
       }
-      if(res.ok&&!res.skipped){closeDlg();toast("Caricati "+ok.length+" materiali in magazzino")}
+      if(res.ok&&!res.skipped){closeDlg();toast("Caricati "+ok.length+" materiali in magazzino"+(rif?": li trovi anche nei Lavori in corso":""))}
       else{$("d_ok").disabled=false;$("ipg").textContent=res.err==="offline"?"Sei offline: riprova con la connessione.":"Caricamento non riuscito. Puoi riprovare: nulla viene aggiunto due volte."}
     };
   });
@@ -577,6 +692,7 @@ async function exportCatalog(){
 /* ---------- Eventi ---------- */
 function dataChanged(){
   if(!cfg.pw)return;
+  if($("md").hidden)syncWip();
   var a=document.activeElement;if(a&&a.tagName==="INPUT"&&$("m").contains(a))return;
   if(!$("md").hidden)return;
   var y=window.scrollY;render();window.scrollTo(0,y);
@@ -595,6 +711,7 @@ document.addEventListener("click",function(e){
   }
   if(t.id==="ov"){closeMenu();return}
   if(t.closest("#mn")){openMenu();return}
+  if(t.id==="sv"||t.id==="wsv"){askSave();return}
   if(t.closest("#md")){
     var tg=t.closest("[data-tg]");
     if(tg){var c=curTags(),i=c.indexOf(tg.dataset.tg);if(i>=0)c.splice(i,1);else c.push(tg.dataset.tg);$("e_t").value=c.join("; ");paintChips();return}
@@ -606,12 +723,20 @@ document.addEventListener("click",function(e){
     if(t.id==="mnew"){openEdit(null);return}
     if(t.id==="mimp"){$("fi").click();return}
     if(t.id==="mexp"){exportCatalog();return}
+    if(t.closest("#wcont")){st.view="wiz";render();scrollTo(0,0);return}
+    var wb=t.closest("[data-w]");if(wb){var wx=wipOf(wb.dataset.w);if(!wx)return;
+      if(st.wid===wx.id&&dirty()){st.view="wiz";render();scrollTo(0,0);return}
+      if(!dirty()){openWip(wx);return}
+      dlg('<h2>Hai un lavoro aperto</h2><p class="s">«'+esc(st.nome||"Lavoro")+'» ha modifiche non salvate: aprendo «'+esc(wx.nome)+'» le perdi.</p><div class="row2"><button id="wo_no" class="p">Torna indietro</button><button id="wo_ok">Apri e perdi le modifiche</button></div>',function(){
+        $("wo_no").onclick=closeDlg;$("wo_ok").onclick=function(){closeDlg();openWip(wx)}});return}
     var eb=t.closest("[data-e]");if(eb){openEdit(eb.dataset.e);return}
     var hb=t.closest("[data-h]");if(hb){st.hv=hb.dataset.h;render();return}
     var pd=t.closest("[data-pd]");if(pd){st.pv=pd.dataset.pd;render();scrollTo(0,0);return}
     if(t.id==="pbk"){st.pv=null;render();return}
     if(st.pv&&(t.id==="pc"||t.id==="px")){var pid=st.pv;
-      send([{t:t.id==="pc"?"ddt.conf":"ddt.rej",id:pid}]).then(function(x){if(x.ok&&!x.skipped){st.pv=null;toast(t.id==="pc"?"Carico registrato in magazzino":"DDT scartato");render()}else toast(x.err==="offline"?"Sei offline: riprova con la connessione":"Non riuscito")});return}
+      var pr=D.pend.filter(function(x){return x.id===pid})[0],op={t:t.id==="pc"?"ddt.conf":"ddt.rej",id:pid},rif=false;
+      if(t.id==="pc"&&HW&&pr){var rr=pr.R.map(function(x,i){return rfVal(i)});rif=rr.some(Boolean);if(RF.on)op.rr=rr;else if(rif)op.rf=rr[0]}
+      send([op]).then(function(x){if(x.ok&&!x.skipped){st.pv=null;toast(t.id==="pc"?"Carico registrato in magazzino"+(rif?": lo trovi anche nei Lavori in corso":""):"DDT scartato");render()}else toast(x.err==="offline"?"Sei offline: riprova con la connessione":"Non riuscito")});return}
     if(t.id==="more"){st.ml+=60;render();return}
     if(t.id==="rfr"){rev="";refresh().then(function(){toast("Aggiornato")});return}
     if(t.id==="lgo"){cfg.pw="";saveCfg();rev="";showLogin();return}
@@ -628,7 +753,9 @@ document.addEventListener("click",function(e){
         if(l[0]==="ORE"){cur.ore=l[1];cur.due=l[2]>35}else if(get(l[0]))cur.multi[l[0]]=l[1]});
       if(!segs.length)segs.push({job:en.job,tipo:en.tipo===""?null:+en.tipo,due:!!en.due,tpl:"",pick:{},multi:{},alt:{},ore:0});
       var last=segs.pop();n.done=segs;JF.forEach(function(k){n[k]=last[k]});
-      st=n;st.i=steps().length-1;render();scrollTo(0,0)});return}
+      st=n;st.i=steps().length-1;
+      if(HW){var b0=st.nome,k0=2;while(wipByName(st.nome))st.nome=b0+" ("+(k0++)+")"}   // riaperto = di nuovo in corso, così non si perde
+      render();scrollTo(0,0);if(HW)saveWip()});return}
     return;
   }
   var b=t.closest("button[data-d]");
@@ -640,10 +767,10 @@ document.addEventListener("click",function(e){
     render();return}
   if(t.closest("input"))return;
   var ab=t.closest("[data-a]");if(ab){st.alt[ab.dataset.a]=1;render();return}
-  var j=t.closest("[data-j]");if(j){if(st.job!==j.dataset.j){resetJob();st.job=j.dataset.j;if(!st.done.length)st.nome=NOMI[st.job]}if(D.mats.length)st.i=1;render();scrollTo(0,0);return}
+  var j=t.closest("[data-j]");if(j){if(st.job!==j.dataset.j){keepSeg();resetJob();st.job=j.dataset.j;if(!st.done.length&&!st.wid)st.nome=NOMI[st.job]}if(D.mats.length)st.i=1;render();scrollTo(0,0);return}
   if(t.closest("[data-gopend]")){st.view="pend";st.pv=null;render();scrollTo(0,0);return}
   var tp=t.closest("[data-tpl]");if(tp){var T0=D.tpls.filter(function(x){return x.id===tp.dataset.tpl})[0];if(!T0)return;
-    resetJob();st.job="nuo";st.tpl=T0.nome;T0.L.forEach(function(l){if(get(l[0]))st.alt[l[0]]=l[1]});if(!st.done.length)st.nome=T0.nome;st.i=1;render();scrollTo(0,0);return}
+    keepSeg();resetJob();st.job="nuo";st.tpl=T0.nome;T0.L.forEach(function(l){if(get(l[0]))st.alt[l[0]]=l[1]});if(!st.done.length&&!st.wid)st.nome=T0.nome;st.i=1;render();scrollTo(0,0);return}
   var td=t.closest("[data-tdel]");if(td){var T1=D.tpls.filter(function(x){return x.id===td.dataset.tdel})[0];if(!T1)return;
     dlg('<h2>Elimina template</h2><p class="s">Eliminare «'+esc(T1.nome)+'»? I lavori già esportati non cambiano.</p><div class="row2"><button id="td_ok" class="p">Elimina</button><button id="td_no">Annulla</button></div>',function(){
       $("td_no").onclick=closeDlg;$("td_ok").onclick=function(){closeDlg();send([{t:"tpl.del",id:T1.id}]).then(function(x){toast(x.ok&&!x.skipped?"Template eliminato":"Non riuscito")})}});return}
@@ -659,6 +786,10 @@ document.addEventListener("click",function(e){
         var nm=($("ts_n").value||"").trim();if(!nm){$("ts_n").focus();return}
         $("ts_ok").disabled=true;var x=await send([{t:"tpl.put",h:{id:tid,nome:nm,L:Ls}}]);
         if(x.ok&&!x.skipped){closeDlg();st.tpl=nm;toast("Template «"+nm+"» salvato")}else{$("ts_ok").disabled=false;toast(x.err==="offline"?"Sei offline: riprova con la connessione":"Non riuscito")}}});return}
+  if(t.id==="wdel"){var dw=st.wid;
+    dlg('<h2>Elimina lavoro in corso</h2><p class="s">Eliminare «'+esc(st.nome)+'»? Il materiale resta in giacenza e non è più impegnato.</p><div class="row2"><button id="wd_ok" class="p">Elimina</button><button id="wd_no">Annulla</button></div>',function(){
+      $("wd_no").onclick=closeDlg;$("wd_ok").onclick=async function(){closeDlg();await SV;st.wbusy=true;var x=await send([{t:"wip.del",id:dw}]);
+        if(x.ok&&!wipOf(dw)){st=fresh();st.view="wip";render();toast("Lavoro eliminato")}else{st.wbusy=false;toast(x.err==="offline"?"Sei offline: riprova con la connessione":"Non riuscito")}}});return}
   var tt=t.closest("[data-t]");if(tt){var v2=+tt.dataset.t;if(st.tipo!==v2){st.tipo=v2;st.pick={}}render();return}
   var pc=t.closest("[data-p]");if(pc){var S2=steps()[st.i];if(!st.pick[S2.k]||st.pick[S2.k].id!==pc.dataset.p)st.pick[S2.k]={id:pc.dataset.p,q:1};render()}
 });
@@ -666,6 +797,8 @@ document.addEventListener("change",function(e){
   var i=e.target;
   if(i.id==="fd"){var f2=i.files&&i.files[0];i.value="";if(f2)loadDdt(f2);return}
   if(i.id==="fi"){var f=i.files&&i.files[0];i.value="";if(f)importCatalog(f);return}
+  if(i.id==="rfon"){RF.on=i.checked;[].forEach.call(document.querySelectorAll(".rfi"),function(e){e.hidden=!RF.on;e.value=rfRaw(e.dataset.rf)});return}
+  if(i.dataset.rf!==undefined)return;
   if(i.id==="tf"){st.mf=i.value;st.ml=60;$("ml").innerHTML=matList();return}
   if(st.view!=="wiz"||i.id==="sq"||i.id==="nt")return;
   var S=steps()[st.i],v=Math.max(0,parseFloat(String(i.value).replace(",","."))||0);
@@ -686,7 +819,9 @@ document.addEventListener("change",function(e){
 });
 document.addEventListener("input",function(e){
   var i=e.target;
-  if(i.id==="nt")st.note=i.value.slice(0,500);
+  if(i.dataset.rf==="g"){RF.g=i.value;[].forEach.call(document.querySelectorAll(".rfi"),function(e){e.value=rfRaw(e.dataset.rf)})}
+  else if(i.dataset.rf!==undefined)RF.r[i.dataset.rf]=i.value;
+  else if(i.id==="nt")st.note=i.value.slice(0,500);
   else if(i.id==="sq"){st.q=i.value;$("rs").innerHTML=results()}
   else if(i.id==="mq"){st.mq=i.value;st.ml=60;$("ml").innerHTML=matList()}
   else if(i.id==="e_t")paintChips();
